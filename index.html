@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <!-- スマホの画面幅に合わせて正しく表示するための設定 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- 自分用アプリのため、検索エンジン（Google等）の結果に載りにくくする設定 -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>高校数学 学び直しアプリ</title>
+
+  <!-- iPhone・スマホの「ホーム画面に追加」でアプリのように使うための設定 -->
+  <meta name="theme-color" content="#0f172a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="高校数学">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/svg+xml" href="./images/app-icon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="./images/apple-touch-icon.png">
+
+  <!-- 数式をきれいに清書してくれる道具（KaTeX）の見た目とプログラムを公式配布場所（CDN）から読み込み -->
+  <!-- ※ネットが切れて読み込みに失敗しても、アプリ本体は止まらず元の文字のまま表示を続けます -->
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"
+    crossorigin="anonymous"
+  >
+  <script
+    defer
+    src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"
+    crossorigin="anonymous"
+  ></script>
+  <script
+    defer
+    src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    crossorigin="anonymous"
+  ></script>
+
+  <!-- このアプリ専用のデザイン（CSS）と動き（JavaScript） -->
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <!-- アプリ共通の上部ヘッダー -->
+  <header class="app-header">
+    <div class="app-header__inner">
+      <a href="#" class="app-header__brand" aria-label="トップ画面へ戻る">
+        <span class="app-header__title">高校数学 学び直し</span>
+        <span class="app-header__subtitle">2022年度〜 現行指導要領</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- オフライン時や保存エラー時に案内を出すお知らせエリア（普段は非表示） -->
+  <div id="system-banner" class="system-banner" role="alert" hidden></div>
+
+  <!-- ここにトップ画面・単元ページ・エラー画面を切り替えて表示します -->
+  <main id="app-root" class="app-main">
+    <div class="loading-box">
+      <p>教材データを読み込んでいます...</p>
+    </div>
+  </main>
+
+  <!-- ステータスが変わった瞬間に画面下へふわっと知らせる通知（トースト） -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <footer class="app-footer">
+    <p>学習記録はこのブラウザの中に保存されます（外部送信なし）</p>
+  </footer>
+</body>
+</html>
