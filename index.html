@@ -9,7 +9,7 @@
   <title>高校数学 学び直しアプリ</title>
 
   <!-- iPhone・スマホの「ホーム画面に追加」でアプリのように使うための設定 -->
-  <meta name="theme-color" content="#0f172a">
+  <meta name="theme-color" content="#1f242b">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="高校数学">
@@ -62,6 +62,36 @@
 
   <!-- ステータスが変わった瞬間に画面下へふわっと知らせる通知（トースト） -->
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- 図解（SVG等）をタップしたときに全画面で拡大表示するモーダル（普段は非表示） -->
+  <div
+    id="image-modal"
+    class="image-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-label="図解の拡大表示"
+    hidden
+  >
+    <div class="image-modal__toolbar">
+      <div class="image-modal__zoom-group" role="group" aria-label="表示倍率の切り替え">
+        <span class="image-modal__zoom-label">倍率</span>
+        <button type="button" class="image-modal__zoom-btn is-active" data-zoom="100" aria-pressed="true">100%</button>
+        <button type="button" class="image-modal__zoom-btn" data-zoom="150" aria-pressed="false">150%</button>
+        <button type="button" class="image-modal__zoom-btn" data-zoom="200" aria-pressed="false">200%</button>
+      </div>
+      <button type="button" id="image-modal-close" class="image-modal__close-btn" aria-label="拡大表示を閉じる">
+        × 閉じる
+      </button>
+    </div>
+    <div id="image-modal-viewport" class="image-modal__viewport">
+      <div id="image-modal-canvas" class="image-modal__canvas">
+        <div id="image-modal-stage" class="image-modal__stage">
+          <img id="image-modal-img" class="image-modal__img" src="" alt="">
+          <p id="image-modal-caption" class="image-modal__caption" hidden></p>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <footer class="app-footer">
     <p>学習記録はこのブラウザの中に保存されます（外部送信なし）</p>

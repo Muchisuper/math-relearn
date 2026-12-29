@@ -1,9 +1,10 @@
 /* =========================================================
-   高校数学 学び直しアプリ：メインプログラム（ステップ1＋ステップ2）
+   高校数学 学び直しアプリ：メインプログラム
    - 画面の切り替え（トップ画面 ⇔ 単元ページ）
-   - 教材データ（JSON）の読み込みと安全な表示
-   - 4択クイズと学習ステータスの自動・手動保存
-   - トップ画面の簡易フィルター＆バックアップ（書き出し・復元・初期化）
+   - 単元ページの「解説／確認クイズ」タブ切替（回答状態の保持）
+   - 教材データ（JSON）の安全な表示と KaTeX 数式はみ出し検知
+   - 図解（SVG等）の全画面拡大モーダル（100% / 150% / 200%）
+   - 4択クイズと学習ステータスの自動・手動保存・バックアップ管理
    ========================================================= */
 
 (function () {
@@ -34,21 +35,37 @@
     COMPLETED: 'completed'
   };
 
+  // 単元詳細ページのタブ種別
+  const UNIT_TAB = {
+    LESSON: 'lesson',
+    QUIZ: 'quiz'
+  };
+
   // --- 2. アプリが覚えておく現在の状態 ---
   const state = {
-    unitsData: null,         // data/units.json の中身
-    progress: createEmptyProgress(), // ブラウザに保存する学習記録
-    activeFilter: FILTER.ALL, // トップ画面で選択中のフィルター
-    backupFeedback: null,    // バックアップ操作の結果・エラー表示用
-    routeToken: 0,           // 非同期読み込み中に別画面へ移った際の古い描画を防ぐ連番
-    bannerMessages: new Set(), // 画面上部のお知らせバーに出すメッセージ一覧
-    toastTimerId: null       // 画面下の通知を自動で消すためのタイマー
+    unitsData: null,                  // data/units.json の中身
+    progress: createEmptyProgress(),  // ブラウザに保存する学習記録
+    activeFilter: FILTER.ALL,         // トップ画面で選択中のフィルター
+    backupFeedback: null,             // バックアップ操作の結果・エラー表示用
+    routeToken: 0,                    // 非同期読み込み中に別画面へ移った際の古い描画を防ぐ連番
+    bannerMessages: new Set(),        // 画面上部のお知らせバーに出すメッセージ一覧
+    toastTimerId: null,               // 画面下の通知を自動で消すためのタイマー
+    modalZoom: 100,                   // 図解拡大モーダルの現在倍率
+    modalLastTrigger: null            // モーダルを開く前に押された図解ボタン
   };
 
   // 画面の主なパーツ（HTML内の目印）を取得
   const appRoot = document.getElementById('app-root');
   const systemBanner = document.getElementById('system-banner');
   const toastEl = document.getElementById('toast');
+
+  // 図解拡大モーダル用のパーツ
+  const imageModal = document.getElementById('image-modal');
+  const imageModalViewport = document.getElementById('image-modal-viewport');
+  const imageModalStage = document.getElementById('image-modal-stage');
+  const imageModalImg = document.getElementById('image-modal-img');
+  const imageModalCaption = document.getElementById('image-modal-caption');
+  const imageModalCloseBtn = document.getElementById('image-modal-close');
 
   // --- 3. 学習記録（localStorage）の読み書きと安全対策 ---
 
@@ -96,7 +113,6 @@
     try {
       raw = window.localStorage.getItem(STORAGE_KEY);
     } catch (_err) {
-      // プライバシー設定などで保存領域が使えない場合でもアプリを止めずに続けます
       state.progress = createEmptyProgress();
       showBannerNotice(
         'お使いのブラウザ設定により学習記録の保存領域へアクセスできませんでした。学習は続けられますが、画面を閉じると記録は消えます。'
@@ -104,13 +120,11 @@
       return;
     }
 
-    // まだ1回も保存されていない場合は初期状態（全単元：未着手）
     if (raw === null) {
       state.progress = createEmptyProgress();
       return;
     }
 
-    // 保存された文字（JSON）をデータへ戻す際に、破損していないか検証します
     try {
       const parsed = JSON.parse(raw);
       const isValidObject =
@@ -126,7 +140,6 @@
         throw new Error('保存データの形式が正しくありません');
       }
 
-      // 許可されたステータス（review / completed）だけを取り込みます
       const cleanUnits = {};
       Object.keys(parsed.units).forEach((unitId) => {
         const entry = parsed.units[unitId];
@@ -147,12 +160,11 @@
         units: cleanUnits
       };
     } catch (_err) {
-      // データ破損時は画面を真っ白にせず、安全に初期状態へ戻して画面に知らせます
       state.progress = createEmptyProgress();
       try {
         window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state.progress));
       } catch (_saveErr) {
-        // 書き込みも失敗した場合は下の案内と合わせてメモリ上で続行します
+        // 書き込み失敗時もメモリ上で安全に継続します
       }
       showBannerNotice(
         '保存されていた学習記録に破損が見つかったため、画面エラーを防ぐため初期状態へ安全に戻しました。'
@@ -198,7 +210,7 @@
     return saveProgress();
   }
 
-  // --- 3-B. ステップ2：バックアップ（書き出し・形式チェック付き復元・初期化） ---
+  // --- 3-B. バックアップ（書き出し・形式チェック付き復元・初期化） ---
 
   /** 読み込んだバックアップJSONがこのアプリの正しい形式か厳密にチェックします */
   function validateBackupPayload(parsed) {
@@ -216,7 +228,6 @@
       };
     }
 
-    // data/units.json のように units が配列のファイルを選んだ場合もここで確実に防ぎます
     if (parsed.units === null || typeof parsed.units !== 'object' || Array.isArray(parsed.units)) {
       return {
         ok: false,
@@ -282,7 +293,7 @@
     });
   }
 
-  /** 現在の学習記録をJSONファイルとしてパソコン／スマホへ書き出します */
+  /** 現在の学習記録をJSONファイルとして書き出します */
   function exportProgressBackup() {
     try {
       const now = new Date();
@@ -329,7 +340,6 @@
   async function importProgressBackupFromFile(file) {
     if (!file) return;
 
-    // 1MBを超える極端に大きなファイルは別ファイルとみなして弾きます
     if (file.size > 1024 * 1024) {
       state.backupFeedback = {
         type: 'error',
@@ -376,7 +386,6 @@
       return;
     }
 
-    // 上書き前に必ず確認ダイアログを出します
     const confirmMsg =
       '現在の学習記録を上書きして、選択したバックアップを復元しますか？\n' +
       '（復元内容：完了 ' +
@@ -444,7 +453,98 @@
     }
   }
 
-  // --- 4. 数式描画（KaTeX）と共通パーツの作成 ---
+  // --- 4. 数式描画（KaTeX）・はみ出し検知・共通パーツ・図解拡大モーダル ---
+
+  /**
+   * 1つのブロック数式ラッパーについて、実際に横幅を超えているかを計測し、
+   * はみ出している数式にだけ右端フェードと「横スクロール可 →」を表示します。
+   */
+  function updateSingleMathBlockState(wrapEl) {
+    if (!wrapEl) return;
+    const scroller = wrapEl.querySelector('.math-block-scroller');
+    if (!scroller || scroller.clientWidth === 0) return;
+
+    const hasOverflow = scroller.scrollWidth > scroller.clientWidth + 3;
+    wrapEl.classList.toggle('is-overflowing', hasOverflow);
+
+    if (hasOverflow) {
+      const isAtEnd =
+        scroller.scrollLeft + scroller.clientWidth >= scroller.scrollWidth - 4;
+      wrapEl.classList.toggle('is-at-end', isAtEnd);
+    } else {
+      wrapEl.classList.remove('is-at-end');
+    }
+  }
+
+  /**
+   * 指定範囲内のすべての表示中ブロック数式・極長インライン数式のはみ出し状態を更新します。
+   */
+  function refreshMathOverflowStates(scopeEl) {
+    const root = scopeEl || appRoot;
+    if (!root) return;
+
+    root.querySelectorAll('.math-block-wrap').forEach((wrap) => {
+      updateSingleMathBlockState(wrap);
+    });
+
+    // 万が一スマホ幅を超える極長インライン数式があった場合のみ、その数式単体で横スクロール可能にしてページ突き破りを防ぎます
+    root.querySelectorAll('.katex').forEach((katexEl) => {
+      if (katexEl.closest('.katex-display')) return;
+      const parentEl = katexEl.parentElement;
+      if (!parentEl || parentEl.clientWidth === 0) return;
+      if (katexEl.scrollWidth > parentEl.clientWidth) {
+        katexEl.classList.add('katex-inline-scroll');
+      }
+    });
+  }
+
+  /**
+   * KaTeX 描画直後のブロック数式（.katex-display）をスクロール用ラッパーで包みます。
+   */
+  function enhanceMathElements(targetElement) {
+    if (!targetElement) return;
+
+    targetElement.querySelectorAll('.katex-display').forEach((displayEl) => {
+      if (displayEl.parentElement && displayEl.parentElement.classList.contains('math-block-scroller')) {
+        return;
+      }
+
+      const parent = displayEl.parentNode;
+      if (!parent) return;
+
+      const wrap = document.createElement('div');
+      wrap.className = 'math-block-wrap';
+
+      const hint = createTextEl('div', '横スクロール可 →', 'math-block-hint');
+      hint.setAttribute('aria-hidden', 'true');
+
+      const scroller = document.createElement('div');
+      scroller.className = 'math-block-scroller';
+
+      const fade = document.createElement('div');
+      fade.className = 'math-block-fade';
+      fade.setAttribute('aria-hidden', 'true');
+
+      parent.insertBefore(wrap, displayEl);
+      scroller.appendChild(displayEl);
+      wrap.appendChild(hint);
+      wrap.appendChild(scroller);
+      wrap.appendChild(fade);
+
+      scroller.addEventListener(
+        'scroll',
+        () => {
+          updateSingleMathBlockState(wrap);
+        },
+        { passive: true }
+      );
+    });
+
+    // レイアウト確定直後に実測してはみ出しインジケータを反映します
+    window.requestAnimationFrame(() => {
+      refreshMathOverflowStates(targetElement);
+    });
+  }
 
   /**
    * 画面に載せた文章の中の数式（$...$ と $$...$$）を KaTeX で清書します。
@@ -461,7 +561,6 @@
     }
 
     try {
-      // 独立行の $$...$$ を文中の $...$ より先に指定するのが正しく描画するコツです
       window.renderMathInElement(targetElement, {
         delimiters: [
           { left: '$$', right: '$$', display: true },
@@ -469,6 +568,7 @@
         ],
         throwOnError: false
       });
+      enhanceMathElements(targetElement);
     } catch (_err) {
       showBannerNotice(
         '一部の数式の清書で問題が起きたため、元の文字のまま表示しています。'
@@ -490,10 +590,121 @@
     return createTextEl('span', label, 'badge badge--status-' + status);
   }
 
+  // --- 4-B. 図解（SVG等）の全画面拡大モーダル（ライトボックス） ---
+
+  /** モーダル内の図解描画幅を 100% / 150% / 200% に切り替えます（transform: scale は使わず端の見切れを防止） */
+  function applyImageModalZoom(zoomPercent) {
+    if (!imageModal || !imageModalViewport || !imageModalStage) return;
+    state.modalZoom = zoomPercent;
+
+    imageModal.querySelectorAll('.image-modal__zoom-btn').forEach((btn) => {
+      const isMatch = Number(btn.getAttribute('data-zoom')) === zoomPercent;
+      btn.classList.toggle('is-active', isMatch);
+      btn.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
+    });
+
+    const viewportW = imageModalViewport.clientWidth || window.innerWidth;
+    const baseWidth = Math.max(240, Math.min(860, viewportW - 28));
+    const targetWidth = Math.round((baseWidth * zoomPercent) / 100);
+    imageModalStage.style.width = targetWidth + 'px';
+  }
+
+  /** 図解モーダルを開き、背面ページのスクロールをロックします */
+  function openImageModal(options) {
+    if (!imageModal || !imageModalImg || !options || !options.src) return;
+
+    state.modalLastTrigger = options.triggerEl || null;
+    imageModalImg.src = options.src;
+    imageModalImg.alt = options.alt || '解説の図';
+
+    if (imageModalCaption) {
+      if (options.caption) {
+        imageModalCaption.textContent = options.caption;
+        imageModalCaption.hidden = false;
+      } else {
+        imageModalCaption.textContent = '';
+        imageModalCaption.hidden = true;
+      }
+    }
+
+    imageModal.hidden = false;
+    document.documentElement.classList.add('is-modal-open');
+    document.body.classList.add('is-modal-open');
+
+    if (imageModalViewport) {
+      imageModalViewport.scrollTop = 0;
+      imageModalViewport.scrollLeft = 0;
+    }
+
+    applyImageModalZoom(100);
+
+    if (imageModalCloseBtn && typeof imageModalCloseBtn.focus === 'function') {
+      try {
+        imageModalCloseBtn.focus({ preventScroll: true });
+      } catch (_err) {
+        // 古いブラウザでオプション未対応の場合は無視します
+      }
+    }
+  }
+
+  /** 図解モーダルを閉じ、背面ページのスクロールロックを解除します */
+  function closeImageModal() {
+    if (!imageModal || imageModal.hidden) return;
+
+    imageModal.hidden = true;
+    if (imageModalImg) {
+      imageModalImg.removeAttribute('src');
+    }
+    document.documentElement.classList.remove('is-modal-open');
+    document.body.classList.remove('is-modal-open');
+
+    const trigger = state.modalLastTrigger;
+    state.modalLastTrigger = null;
+    if (trigger && typeof trigger.focus === 'function') {
+      try {
+        trigger.focus({ preventScroll: true });
+      } catch (_err) {
+        // 無視
+      }
+    }
+  }
+
+  /** 図解モーダルのボタン・背景タップ・Escキー操作を登録します */
+  function initImageModalEvents() {
+    if (!imageModal) return;
+
+    if (imageModalCloseBtn) {
+      imageModalCloseBtn.addEventListener('click', closeImageModal);
+    }
+
+    imageModal.querySelectorAll('.image-modal__zoom-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const z = Number(btn.getAttribute('data-zoom')) || 100;
+        applyImageModalZoom(z);
+      });
+    });
+
+    // 背景（余白）タップで閉じ、図解本体（imageModalStage）のタップでは閉じないようにします
+    if (imageModalViewport && imageModalStage) {
+      imageModalViewport.addEventListener('click', (event) => {
+        if (!imageModalStage.contains(event.target)) {
+          closeImageModal();
+        }
+      });
+    }
+
+    // PCでの Esc キーによるクローズ
+    window.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && !imageModal.hidden) {
+        event.preventDefault();
+        closeImageModal();
+      }
+    });
+  }
+
   /**
-   * 将来の単元（二次関数や図形など）でJSONに任意の image 項目が追加されたときに
-   * 画像を表示するための受け皿です。image が無ければ何も作らず無視します。
-   * 対応形式: "images/sample.png" または { src: "...", alt: "...", caption: "..." }
+   * 単元JSONに任意の image 項目がある場合に図解カードを作ります。
+   * image が未定義・空の場合は null を返し、不要な枠や余白を一切残しません。
    */
   function createOptionalImageBlock(imageData) {
     if (!imageData) return null;
@@ -519,16 +730,41 @@
     const figure = document.createElement('figure');
     figure.className = 'unit-figure';
 
+    const zoomTrigger = document.createElement('button');
+    zoomTrigger.type = 'button';
+    zoomTrigger.className = 'unit-figure__zoom-trigger';
+    zoomTrigger.setAttribute('aria-label', alt + '（タップで拡大表示）');
+
+    const imgBox = document.createElement('div');
+    imgBox.className = 'unit-figure__img-box';
+
     const img = document.createElement('img');
     img.className = 'unit-figure__img';
     img.src = src;
     img.alt = alt;
     img.loading = 'lazy';
-    // 万が一画像ファイルが見つからない場合でもレイアウトが崩れないように隠します
     img.addEventListener('error', () => {
       figure.hidden = true;
+      figure.dataset.broken = 'true';
     });
-    figure.appendChild(img);
+    imgBox.appendChild(img);
+
+    const zoomBadge = createTextEl('span', '拡大表示', 'unit-figure__zoom-badge');
+    zoomBadge.setAttribute('aria-hidden', 'true');
+    imgBox.appendChild(zoomBadge);
+
+    zoomTrigger.appendChild(imgBox);
+    zoomTrigger.addEventListener('click', () => {
+      if (figure.dataset.broken === 'true') return;
+      openImageModal({
+        src,
+        alt,
+        caption,
+        triggerEl: zoomTrigger
+      });
+    });
+
+    figure.appendChild(zoomTrigger);
 
     if (caption) {
       figure.appendChild(createTextEl('figcaption', caption, 'unit-figure__caption'));
@@ -588,7 +824,7 @@
     card.appendChild(
       createTextEl(
         'p',
-        '以下の手順のように「簡易サーバー」経由で開くと正常に動作します（詳しい手順はフォルダ内の README.md をご覧ください）。',
+        'フォルダ内の start.bat をダブルクリックするか、以下の手順で簡易サーバー経由で開くと正常に動作します（詳しくは README.md をご覧ください）。',
         'content-paragraph'
       )
     );
@@ -597,7 +833,7 @@
     steps.className = 'error-card__steps';
     [
       'このプロジェクトフォルダでターミナル（または PowerShell）を開きます。',
-      '「py -m http.server 8000」（または「python -m http.server 8000」）と入力して Enter を押します。',
+      '「py -m http.server 8000 --bind 127.0.0.1」と入力して Enter を押します。',
       'ブラウザのアドレス欄に「http://localhost:8000」と入力して開きます。'
     ].forEach((stepText) => {
       steps.appendChild(createTextEl('li', stepText));
@@ -643,7 +879,6 @@
 
   // --- 6. ハッシュURL（#unit/1-1）の画面遷移管理 ---
 
-  /** 現在のURLのハッシュ部分（#以降）から開く画面を判定します */
   function parseRouteFromHash() {
     const hash = window.location.hash || '';
     if (!hash || hash === '#' || hash === '#/') {
@@ -660,7 +895,6 @@
     return { page: 'invalid' };
   }
 
-  /** トップ画面へ移動します */
   function navigateToTop(replaceHistory) {
     if (replaceHistory && window.history && typeof window.history.replaceState === 'function') {
       try {
@@ -680,7 +914,6 @@
     }
   }
 
-  /** 指定した単元ページへ移動します */
   function navigateToUnit(unitId) {
     const targetHash = '#unit/' + encodeURIComponent(unitId);
     if (window.location.hash === targetHash) {
@@ -690,14 +923,13 @@
     }
   }
 
-  /** 現在のハッシュに合わせてトップ画面または単元ページを描画します */
   async function handleRoute() {
     if (!state.unitsData) return;
 
-    // 遷移のたびに連番を更新し、読み込み中の古い遷移結果で画面が上書きされないようにします
-    const currentToken = ++state.routeToken;
+    // 画面移動時に図解モーダルが開いていた場合は安全に閉じてスクロールロックを解除します
+    closeImageModal();
 
-    // 画面切り替え時は必ずページの先頭へスクロールを戻します
+    const currentToken = ++state.routeToken;
     window.scrollTo(0, 0);
 
     const route = parseRouteFromHash();
@@ -711,24 +943,21 @@
       const units = Array.isArray(state.unitsData.units) ? state.unitsData.units : [];
       const targetUnit = units.find((u) => u && u.id === route.unitId);
 
-      // 存在しない単元IDや準備中（coming_soon）のURLが開かれた場合は安全にトップへ戻します
       if (!targetUnit || targetUnit.status !== 'ready') {
         showToast('指定された単元は現在準備中か見つかりませんでした。トップ画面へ戻ります。');
         navigateToTop(true);
         return;
       }
 
-      // 単元ページへ移動するときにトップ画面の古いバックアップ結果メッセージを消しておきます
       state.backupFeedback = null;
       await renderUnitPage(targetUnit, currentToken);
       return;
     }
 
-    // 想定外のハッシュURLも安全にトップへ戻します
     navigateToTop(true);
   }
 
-  // --- 7. トップ画面（単元一覧と進捗）の描画 ---
+  // --- 7. トップ画面（単元一覧と進捗・フィルター・バックアップ）の描画 ---
 
   function renderTopPage() {
     appRoot.textContent = '';
@@ -736,7 +965,6 @@
     const phases = Array.isArray(state.unitsData.phases) ? state.unitsData.phases : [];
     const units = Array.isArray(state.unitsData.units) ? state.unitsData.units : [];
 
-    // 進捗カウントは units.json に実在する公開中（ready）単元だけを対象にします（分母超過・0除算を防止）
     const readyUnits = units.filter((u) => u && u.status === 'ready');
     const totalReady = readyUnits.length;
     const completedCount = readyUnits.filter(
@@ -755,7 +983,11 @@
     progressHeader.className = 'progress-card__header';
     progressHeader.appendChild(createTextEl('h1', '全体の学習進捗', 'progress-card__title'));
     progressHeader.appendChild(
-      createTextEl('span', completedCount + ' / ' + totalReady + ' 単元完了（' + progressPercent + '%）', 'progress-card__count')
+      createTextEl(
+        'span',
+        completedCount + ' / ' + totalReady + ' 単元完了（' + progressPercent + '%）',
+        'progress-card__count'
+      )
     );
     progressCard.appendChild(progressHeader);
 
@@ -783,7 +1015,7 @@
     progressCard.appendChild(createTextEl('p', metaText, 'progress-card__meta'));
     appRoot.appendChild(progressCard);
 
-    // ステップ2：簡易フィルター（「すべて」「復習リスト」「完了済み」）
+    // 簡易フィルター
     const filterBar = document.createElement('div');
     filterBar.className = 'filter-bar';
     filterBar.setAttribute('role', 'group');
@@ -815,7 +1047,6 @@
     });
     appRoot.appendChild(filterBar);
 
-    // 選択中のフィルターに合わせて単元を絞り込みます
     const filteredUnits = units.filter((u) => {
       if (!u) return false;
       if (state.activeFilter === FILTER.ALL) return true;
@@ -829,11 +1060,9 @@
       return true;
     });
 
-    // 絞り込み結果が0件のときは、分かりやすい案内カードを表示します
     if (filteredUnits.length === 0) {
       appRoot.appendChild(createEmptyFilterCard(state.activeFilter));
     } else {
-      // Phaseごとの単元一覧を描画
       phases.forEach((phaseObj) => {
         const phaseUnits = filteredUnits.filter((u) => u && u.phase === phaseObj.phase);
         if (phaseUnits.length === 0) return;
@@ -859,7 +1088,6 @@
         appRoot.appendChild(phaseSection);
       });
 
-      // 将来の単元追加時に phases に一致しない phase 番号が書かれていても黙って消えないようにします
       const knownPhaseNumbers = new Set(phases.map((p) => p && p.phase));
       const unclassifiedUnits = filteredUnits.filter(
         (u) => u && !knownPhaseNumbers.has(u.phase)
@@ -887,11 +1115,9 @@
       }
     }
 
-    // ステップ2：バックアップ管理カード（書き出し・読み込み復元・初期化）
     appRoot.appendChild(createBackupCard());
   }
 
-  /** フィルター結果が0件のときに表示する案内カードを作ります */
   function createEmptyFilterCard(filterKey) {
     const box = document.createElement('section');
     box.className = 'empty-state-card';
@@ -924,7 +1150,7 @@
     return box;
   }
 
-  /** トップ画面下部の「学習記録のバックアップ・管理」カードを作ります */
+  /** バックアップ管理カード（360px幅ではみ出さず、初期化ボタンを区切って誤タップ防止） */
   function createBackupCard() {
     const card = document.createElement('section');
     card.className = 'card backup-card';
@@ -941,7 +1167,9 @@
     const actions = document.createElement('div');
     actions.className = 'backup-actions';
 
-    // 1. 書き出しボタン
+    const mainGroup = document.createElement('div');
+    mainGroup.className = 'backup-actions__main';
+
     const exportBtn = createTextEl(
       'button',
       '学習記録を書き出す（保存）',
@@ -949,9 +1177,8 @@
     );
     exportBtn.type = 'button';
     exportBtn.addEventListener('click', exportProgressBackup);
-    actions.appendChild(exportBtn);
+    mainGroup.appendChild(exportBtn);
 
-    // 2. 読み込み復元ボタン（裏側のファイル選択欄と連動）
     const fileInput = document.createElement('input');
     fileInput.type = 'file';
     fileInput.accept = '.json,application/json';
@@ -959,7 +1186,6 @@
     fileInput.setAttribute('aria-label', '復元するバックアップJSONファイルを選択');
     fileInput.addEventListener('change', async () => {
       const selectedFile = fileInput.files && fileInput.files[0];
-      // 同じファイルをあとから選び直せるように選択状態をリセットします
       fileInput.value = '';
       if (selectedFile) {
         await importProgressBackupFromFile(selectedFile);
@@ -975,10 +1201,12 @@
     importBtn.addEventListener('click', () => {
       fileInput.click();
     });
-    actions.appendChild(importBtn);
-    actions.appendChild(fileInput);
+    mainGroup.appendChild(importBtn);
+    mainGroup.appendChild(fileInput);
 
-    // 3. 初期化ボタン
+    const dangerGroup = document.createElement('div');
+    dangerGroup.className = 'backup-actions__danger';
+
     const resetBtn = createTextEl(
       'button',
       '学習記録を初期化する',
@@ -986,11 +1214,12 @@
     );
     resetBtn.type = 'button';
     resetBtn.addEventListener('click', resetAllProgress);
-    actions.appendChild(resetBtn);
+    dangerGroup.appendChild(resetBtn);
 
+    actions.appendChild(mainGroup);
+    actions.appendChild(dangerGroup);
     card.appendChild(actions);
 
-    // 直近のバックアップ操作の結果またはエラーがあれば枠内に表示します
     if (state.backupFeedback && state.backupFeedback.message) {
       const fb = createTextEl(
         'div',
@@ -1004,11 +1233,9 @@
     return card;
   }
 
-  /** トップ画面に並べる単元カードを1つ作ります */
   function createUnitListCard(unit) {
     const isReady = unit.status === 'ready';
 
-    // 公開中は押せるボタン、準備中は押せない領域として作成します
     const card = document.createElement(isReady ? 'button' : 'div');
     card.className = 'unit-card ' + (isReady ? 'unit-card--ready' : 'unit-card--coming-soon');
 
@@ -1021,7 +1248,6 @@
       card.setAttribute('aria-disabled', 'true');
     }
 
-    // 上段：単元番号・科目・任意バッジ・ステータスバッジ
     const topRow = document.createElement('div');
     topRow.className = 'unit-card__top';
 
@@ -1043,11 +1269,9 @@
     }
     card.appendChild(topRow);
 
-    // タイトル
     const titleLabel = unit.id + '. [' + (unit.subject || '') + '] ' + (unit.title || '');
     card.appendChild(createTextEl('h3', titleLabel, 'unit-card__title'));
 
-    // 主な学習トピック一覧
     if (Array.isArray(unit.topics) && unit.topics.length > 0) {
       const ul = document.createElement('ul');
       ul.className = 'unit-card__topics';
@@ -1064,10 +1288,9 @@
     return card;
   }
 
-  // --- 8. 単元ページの描画（5セクション＋4択クイズ＋ステータス操作） ---
+  // --- 8. 単元詳細ページの描画（固定ナビ＋解説／確認クイズタブ＋例題開閉） ---
 
   async function renderUnitPage(unitMeta, routeToken) {
-    // 将来の単元追加時に dataFile が未設定・空でもクラッシュさせずエラー画面を出します
     if (typeof unitMeta.dataFile !== 'string' || !unitMeta.dataFile.trim()) {
       renderLoadError(
         '単元データの場所が設定されていません',
@@ -1084,14 +1307,12 @@
     loadingBox.appendChild(createTextEl('p', '単元データを読み込んでいます...'));
     appRoot.appendChild(loadingBox);
 
-    // 教材データ（例：./data/1-1.json）を読み込みます
     let unitData;
     try {
       const trimmedPath = unitMeta.dataFile.trim();
       const filePath = trimmedPath.startsWith('./') ? trimmedPath : './' + trimmedPath;
       unitData = await fetchJsonSafely(filePath);
     } catch (err) {
-      // 読み込み中にすでに別画面へ移動していた場合は、古いエラーで画面を上書きしません
       if (routeToken !== state.routeToken) return;
 
       if (err.code === 'FILE_PROTOCOL') {
@@ -1107,22 +1328,22 @@
       return;
     }
 
-    // 読み込み完了前に別画面へ移動していた場合は、古い単元データで画面を上書きしません
     if (routeToken !== state.routeToken) return;
 
-    // 読み込み完了後にページ全体を組み立てます
     appRoot.textContent = '';
     const unitId = unitMeta.id;
+    const unitTitleText = unitData.title || unitMeta.title || '';
+    const unitSubjectText = unitData.subject || unitMeta.subject || '';
     const sections = unitData.sections || {};
+    const quizItems = Array.isArray(unitData.quiz) ? unitData.quiz : [];
+    const hasQuiz = quizItems.length > 0;
 
-    // ステータス表示を連動して更新するための参照を保持します
     const statusUiRefs = {
       stickyBadgeSlot: null,
       completeBtn: null,
       reviewBtn: null
     };
 
-    /** 画面上のステータスバッジとボタンの見た目を最新状態へ揃えます */
     function syncStatusUI() {
       const currentStatus = getUnitStatus(unitId);
 
@@ -1142,46 +1363,131 @@
       }
     }
 
-    // 上部固定バー（縦長ページでも戻る操作と現在ステータスがすぐ見える）
-    const stickyBar = document.createElement('div');
-    stickyBar.className = 'unit-sticky-bar';
+    // 1. 不透明・コンパクトな上部固定ナビゲーション＋「解説／確認クイズ」追従タブ
+    const stickyNav = document.createElement('div');
+    stickyNav.className = 'unit-sticky-nav';
 
-    const backBtn = createTextEl('button', '← 一覧へ戻る', 'back-btn');
+    const navTop = document.createElement('div');
+    navTop.className = 'unit-sticky-nav__top';
+
+    const backBtn = createTextEl('button', '← 一覧へ', 'back-btn');
     backBtn.type = 'button';
     backBtn.addEventListener('click', () => {
       navigateToTop();
     });
-    stickyBar.appendChild(backBtn);
+    navTop.appendChild(backBtn);
 
-    const statusWrap = document.createElement('div');
-    statusWrap.className = 'unit-sticky-bar__status';
-    statusWrap.appendChild(createTextEl('span', '現在：'));
+    const navInfo = document.createElement('div');
+    navInfo.className = 'unit-sticky-nav__info';
+    navInfo.appendChild(
+      createTextEl('span', unitId + ' ' + unitTitleText, 'unit-sticky-nav__code')
+    );
     const badgeSlot = document.createElement('span');
+    badgeSlot.className = 'unit-sticky-nav__status';
     statusUiRefs.stickyBadgeSlot = badgeSlot;
-    statusWrap.appendChild(badgeSlot);
-    stickyBar.appendChild(statusWrap);
-    appRoot.appendChild(stickyBar);
+    navInfo.appendChild(badgeSlot);
+    navTop.appendChild(navInfo);
+    stickyNav.appendChild(navTop);
 
-    // 単元タイトルカード
+    // タブバー（クイズが存在する単元で解説とクイズをワンタップ切替）
+    let tabLessonBtn = null;
+    let tabQuizBtn = null;
+    const lessonPanel = document.createElement('div');
+    lessonPanel.id = 'unit-panel-lesson';
+    lessonPanel.className = 'unit-tab-panel';
+
+    const quizPanel = document.createElement('div');
+    quizPanel.id = 'unit-panel-quiz';
+    quizPanel.className = 'unit-tab-panel';
+    quizPanel.hidden = true;
+
+    function switchUnitTab(nextTab) {
+      const showLesson = nextTab !== UNIT_TAB.QUIZ || !hasQuiz;
+      lessonPanel.hidden = !showLesson;
+      quizPanel.hidden = showLesson;
+
+      if (tabLessonBtn && tabQuizBtn) {
+        tabLessonBtn.classList.toggle('is-active', showLesson);
+        tabLessonBtn.setAttribute('aria-selected', showLesson ? 'true' : 'false');
+        tabQuizBtn.classList.toggle('is-active', !showLesson);
+        tabQuizBtn.setAttribute('aria-selected', !showLesson ? 'true' : 'false');
+      }
+
+      // タブ切替時はコンテンツ先頭へスクロール位置を戻します
+      window.scrollTo(0, 0);
+
+      // 表示されたタブ内のブロック数式のはみ出し状態を再計測します
+      const activePanel = showLesson ? lessonPanel : quizPanel;
+      window.requestAnimationFrame(() => {
+        refreshMathOverflowStates(activePanel);
+      });
+    }
+
+    if (hasQuiz) {
+      const tabsBar = document.createElement('div');
+      tabsBar.className = 'unit-tabs';
+      tabsBar.setAttribute('role', 'tablist');
+      tabsBar.setAttribute('aria-label', '学習内容の切り替え');
+
+      tabLessonBtn = createTextEl('button', '解説', 'unit-tab-btn is-active');
+      tabLessonBtn.type = 'button';
+      tabLessonBtn.id = 'unit-tab-btn-lesson';
+      tabLessonBtn.setAttribute('role', 'tab');
+      tabLessonBtn.setAttribute('aria-selected', 'true');
+      tabLessonBtn.setAttribute('aria-controls', 'unit-panel-lesson');
+      tabLessonBtn.addEventListener('click', () => {
+        if (!lessonPanel.hidden) return;
+        switchUnitTab(UNIT_TAB.LESSON);
+      });
+
+      tabQuizBtn = createTextEl(
+        'button',
+        '確認クイズ (' + quizItems.length + '問)',
+        'unit-tab-btn'
+      );
+      tabQuizBtn.type = 'button';
+      tabQuizBtn.id = 'unit-tab-btn-quiz';
+      tabQuizBtn.setAttribute('role', 'tab');
+      tabQuizBtn.setAttribute('aria-selected', 'false');
+      tabQuizBtn.setAttribute('aria-controls', 'unit-panel-quiz');
+      tabQuizBtn.addEventListener('click', () => {
+        if (!quizPanel.hidden) return;
+        switchUnitTab(UNIT_TAB.QUIZ);
+      });
+
+      lessonPanel.setAttribute('role', 'tabpanel');
+      lessonPanel.setAttribute('aria-labelledby', 'unit-tab-btn-lesson');
+      quizPanel.setAttribute('role', 'tabpanel');
+      quizPanel.setAttribute('aria-labelledby', 'unit-tab-btn-quiz');
+
+      tabsBar.appendChild(tabLessonBtn);
+      tabsBar.appendChild(tabQuizBtn);
+      stickyNav.appendChild(tabsBar);
+    }
+
+    appRoot.appendChild(stickyNav);
+
+    // 2. 「解説」タブパネルの中身を組み立てます
     const titleCard = document.createElement('section');
     titleCard.className = 'card';
     const metaRow = document.createElement('div');
     metaRow.className = 'unit-header-card__meta';
-    metaRow.appendChild(createTextEl('span', unitId, 'unit-card__id'));
-    if (unitData.subject || unitMeta.subject) {
-      metaRow.appendChild(
-        createTextEl('span', unitData.subject || unitMeta.subject, 'badge badge--subject')
-      );
+    metaRow.appendChild(createTextEl('span', '単元 ' + unitId, 'unit-card__id'));
+    if (unitSubjectText) {
+      metaRow.appendChild(createTextEl('span', unitSubjectText, 'badge badge--subject'));
+    }
+    if (unitMeta.isOptional) {
+      metaRow.appendChild(createTextEl('span', '選択・発展', 'badge badge--optional'));
     }
     titleCard.appendChild(metaRow);
     titleCard.appendChild(
       createTextEl(
         'h1',
-        unitId + '. [' + (unitData.subject || unitMeta.subject) + '] ' + (unitData.title || unitMeta.title),
+        unitId + '. [' + unitSubjectText + '] ' + unitTitleText,
         'unit-header-card__title'
       )
     );
-    appRoot.appendChild(titleCard);
+    lessonPanel.appendChild(titleCard);
 
     // ① この単元の役割
     if (sections.role) {
@@ -1190,7 +1496,7 @@
         card.appendChild(createTextEl('p', text, 'content-paragraph'));
       });
       appendOptionalImage(card, sections.role.image);
-      appRoot.appendChild(card);
+      lessonPanel.appendChild(card);
     }
 
     // ② 前提となる単元・知識
@@ -1208,7 +1514,7 @@
         card.appendChild(ul);
       }
       appendOptionalImage(card, sections.prerequisites.image);
-      appRoot.appendChild(card);
+      lessonPanel.appendChild(card);
     }
 
     // ③ 主要な公式と「操作の抽象化」
@@ -1227,14 +1533,15 @@
           block.appendChild(createTextEl('p', item.abstraction, 'content-paragraph'));
         }
 
-        // 公式は配列（formulas）でも単一文字（formula）でも表示できるように対応
         const formulaList = Array.isArray(item.formulas)
           ? item.formulas
           : item.formula
             ? [item.formula]
             : [];
         formulaList.forEach((formulaText) => {
-          block.appendChild(createTextEl('div', formulaText, 'formula-line'));
+          if (typeof formulaText === 'string' && formulaText.trim()) {
+            block.appendChild(createTextEl('div', formulaText, 'formula-line'));
+          }
         });
 
         appendOptionalImage(block, item.image);
@@ -1244,7 +1551,7 @@
         }
         card.appendChild(block);
       });
-      appRoot.appendChild(card);
+      lessonPanel.appendChild(card);
     }
 
     // ④ つまずきやすいポイント・よくある誤解
@@ -1264,10 +1571,10 @@
         appendOptionalImage(pitfall, item.image);
         card.appendChild(pitfall);
       });
-      appRoot.appendChild(card);
+      lessonPanel.appendChild(card);
     }
 
-    // ⑤ 仕組みがわかる最小の例題（タップで開閉できる解説ボタン付き）
+    // ⑤ 仕組みがわかる最小の例題（初期は問題文のみ → 「途中式・答えを見る」ボタンで開閉）
     if (sections.examples) {
       const card = createSectionCard(sections.examples.heading || '⑤ 仕組みがわかる最小の例題');
       (sections.examples.items || []).forEach((ex, index) => {
@@ -1282,55 +1589,84 @@
         }
         appendOptionalImage(exBox, ex.image);
 
-        const solutionId = 'example-solution-' + index;
-        const toggleBtn = createTextEl('button', '解説・途中式を見る', 'toggle-btn');
-        toggleBtn.type = 'button';
-        toggleBtn.setAttribute('aria-expanded', 'false');
-        toggleBtn.setAttribute('aria-controls', solutionId);
+        const hasSteps = Array.isArray(ex.steps) && ex.steps.length > 0;
+        const hasAnswer = typeof ex.answer === 'string' && ex.answer.trim().length > 0;
 
-        const solutionPanel = document.createElement('div');
-        solutionPanel.id = solutionId;
-        solutionPanel.className = 'example-solution';
-        solutionPanel.hidden = true;
+        if (hasSteps || hasAnswer) {
+          const solutionId = 'example-solution-' + index;
+          const toggleBtn = createTextEl('button', '途中式・答えを見る', 'toggle-btn');
+          toggleBtn.type = 'button';
+          toggleBtn.setAttribute('aria-expanded', 'false');
+          toggleBtn.setAttribute('aria-controls', solutionId);
 
-        if (Array.isArray(ex.steps) && ex.steps.length > 0) {
-          const ol = document.createElement('ol');
-          ol.className = 'example-solution__steps';
-          ex.steps.forEach((stepText) => {
-            ol.appendChild(createTextEl('li', stepText));
+          const solutionPanel = document.createElement('div');
+          solutionPanel.id = solutionId;
+          solutionPanel.className = 'example-solution';
+          solutionPanel.hidden = true;
+
+          if (hasSteps) {
+            const ol = document.createElement('ol');
+            ol.className = 'example-solution__steps';
+            ex.steps.forEach((stepText) => {
+              ol.appendChild(createTextEl('li', stepText));
+            });
+            solutionPanel.appendChild(ol);
+          }
+
+          if (hasAnswer) {
+            solutionPanel.appendChild(
+              createTextEl('p', '答え：' + ex.answer, 'example-solution__answer')
+            );
+          }
+
+          toggleBtn.addEventListener('click', () => {
+            const willOpen = solutionPanel.hidden;
+            solutionPanel.hidden = !willOpen;
+            toggleBtn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+            toggleBtn.textContent = willOpen ? '途中式・答えを閉じる' : '途中式・答えを見る';
+
+            if (willOpen) {
+              window.requestAnimationFrame(() => {
+                refreshMathOverflowStates(solutionPanel);
+              });
+            }
           });
-          solutionPanel.appendChild(ol);
+
+          exBox.appendChild(toggleBtn);
+          exBox.appendChild(solutionPanel);
         }
 
-        if (ex.answer) {
-          solutionPanel.appendChild(
-            createTextEl('p', '答え：' + ex.answer, 'example-solution__answer')
-          );
-        }
-
-        toggleBtn.addEventListener('click', () => {
-          const willOpen = solutionPanel.hidden;
-          solutionPanel.hidden = !willOpen;
-          toggleBtn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
-          toggleBtn.textContent = willOpen ? '解説・途中式を閉じる' : '解説・途中式を見る';
-        });
-
-        exBox.appendChild(toggleBtn);
-        exBox.appendChild(solutionPanel);
         card.appendChild(exBox);
       });
-      appRoot.appendChild(card);
+
+      if (hasQuiz) {
+        const goQuizBtn = createTextEl(
+          'button',
+          '確認クイズ（' + quizItems.length + '問）へ進む →',
+          'go-quiz-cta-btn'
+        );
+        goQuizBtn.type = 'button';
+        goQuizBtn.addEventListener('click', () => {
+          switchUnitTab(UNIT_TAB.QUIZ);
+        });
+        card.appendChild(goQuizBtn);
+      }
+
+      lessonPanel.appendChild(card);
     }
 
-    // 確認クイズ（4択）セクション
-    if (Array.isArray(unitData.quiz) && unitData.quiz.length > 0) {
-      const quizSection = buildQuizSection(unitId, unitData.quiz, () => {
+    appRoot.appendChild(lessonPanel);
+
+    // 3. 「確認クイズ」タブパネルの中身を組み立てます（タブ切替時もDOM保持により回答状態を維持）
+    if (hasQuiz) {
+      const quizSection = buildQuizSection(unitId, quizItems, () => {
         syncStatusUI();
       });
-      appRoot.appendChild(quizSection);
+      quizPanel.appendChild(quizSection);
+      appRoot.appendChild(quizPanel);
     }
 
-    // 学習ステータス手動操作セクション（「理解した（完了）」「あとで復習」）
+    // 4. 両タブ共通：学習ステータス手動操作カード
     const actionCard = createSectionCard('学習ステータスの記録');
     actionCard.appendChild(
       createTextEl(
@@ -1367,12 +1703,10 @@
     actionCard.appendChild(btnRow);
     appRoot.appendChild(actionCard);
 
-    // ステータス表示を初期化し、ページ全体へ数式清書（KaTeX）を適用します
     syncStatusUI();
     renderMathSafely(appRoot);
   }
 
-  /** 単元ページ内の見出し付きカード枠を作ります */
   function createSectionCard(headingText) {
     const section = document.createElement('section');
     section.className = 'card';
@@ -1380,7 +1714,6 @@
     return section;
   }
 
-  /** 任意の image 項目がある場合だけカード内へ図を追加します */
   function appendOptionalImage(parentEl, imageData) {
     const figure = createOptionalImageBlock(imageData);
     if (figure) parentEl.appendChild(figure);
@@ -1388,9 +1721,8 @@
 
   /**
    * 確認クイズ（4択）カード群を組み立てます。
-   * - 1問でも間違えたら、完了済みであっても自動で「あとで復習」に切り替えます
-   * - 全問正解しても自動で「完了」にはせず、手動ボタンで完了してもらいます
-   * - 「もう一度解く」ボタンで何度でも解き直せます
+   * - 選択肢は1列縦積み・最小高さ50px
+   * - 色だけでなくアイコン＋ラベル（✓ 正解 / ✕ 不正解）で明確に正誤を表示
    */
   function buildQuizSection(unitId, quizItems, onStatusChanged) {
     const card = document.createElement('section');
@@ -1410,7 +1742,7 @@
     card.appendChild(
       createTextEl(
         'p',
-        '1問でも間違えると、この単元は自動で「あとで復習」に切り替わります（全問正解しても自動では「完了」になりません）。',
+        '1問でも間違えると、この単元は自動で「あとで復習」に切り替わります。「解説」タブと見比べながら進めても回答状態は消えません。',
         'quiz-intro'
       )
     );
@@ -1423,7 +1755,6 @@
     card.appendChild(quizListContainer);
     card.appendChild(summaryEl);
 
-    // クイズを描画（およびリセット時に再描画）する関数
     function renderQuizItems() {
       quizListContainer.textContent = '';
       summaryEl.hidden = true;
@@ -1472,34 +1803,45 @@
         feedbackBox.className = 'quiz-feedback';
         feedbackBox.hidden = true;
 
-        const choiceButtons = [];
+        const choiceRefs = [];
 
         (q.choices || []).forEach((choiceText, choiceIndex) => {
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.className = 'quiz-choice-btn';
 
-          btn.appendChild(createTextEl('span', String(choiceIndex + 1), 'quiz-choice-btn__num'));
-          btn.appendChild(createTextEl('span', choiceText, 'quiz-choice-btn__text'));
+          const mainSpan = document.createElement('span');
+          mainSpan.className = 'quiz-choice-btn__main';
+          mainSpan.appendChild(
+            createTextEl('span', String(choiceIndex + 1), 'quiz-choice-btn__num')
+          );
+          mainSpan.appendChild(createTextEl('span', choiceText, 'quiz-choice-btn__text'));
+
+          const verdictSpan = createTextEl('span', '', 'quiz-choice-btn__verdict');
+          verdictSpan.hidden = true;
+
+          btn.appendChild(mainSpan);
+          btn.appendChild(verdictSpan);
 
           btn.addEventListener('click', () => {
-            // すでに回答済みの問題は二重クリックを無視します
             if (results[qIndex] !== null) return;
 
             const isCorrect = choiceIndex === q.answerIndex;
             results[qIndex] = isCorrect;
 
-            // 全ボタンを確定状態にし、正解と選んだ選択肢を色分けします
-            choiceButtons.forEach((b, idx) => {
-              b.disabled = true;
+            choiceRefs.forEach((ref, idx) => {
+              ref.btn.disabled = true;
               if (idx === q.answerIndex) {
-                b.classList.add('quiz-choice-btn--correct');
+                ref.btn.classList.add('quiz-choice-btn--correct');
+                ref.verdict.textContent = '✓ 正解';
+                ref.verdict.hidden = false;
               } else if (idx === choiceIndex && !isCorrect) {
-                b.classList.add('quiz-choice-btn--wrong');
+                ref.btn.classList.add('quiz-choice-btn--wrong');
+                ref.verdict.textContent = '✕ 不正解';
+                ref.verdict.hidden = false;
               }
             });
 
-            // 正誤と詳しい解説を表示
             feedbackBox.textContent = '';
             feedbackBox.className =
               'quiz-feedback ' +
@@ -1507,7 +1849,9 @@
             feedbackBox.appendChild(
               createTextEl(
                 'p',
-                isCorrect ? '○ 正解です！' : '× 不正解です（正しい選択肢は ' + (q.answerIndex + 1) + ' 番です）',
+                isCorrect
+                  ? '✓ 正解です！'
+                  : '✕ 不正解です（正解は ' + (q.answerIndex + 1) + ' 番です）',
                 'quiz-feedback__result'
               )
             );
@@ -1516,10 +1860,8 @@
             );
             feedbackBox.hidden = false;
 
-            // 解説内の数式も清書します
             renderMathSafely(feedbackBox);
 
-            // 1問でも間違えた場合は、現在が「完了」でも自動で「あとで復習」に切り替えます
             if (!isCorrect) {
               const prevStatus = getUnitStatus(unitId);
               setUnitStatus(unitId, STATUS.REVIEW);
@@ -1534,7 +1876,7 @@
             updateQuizSummary();
           });
 
-          choiceButtons.push(btn);
+          choiceRefs.push({ btn, verdict: verdictSpan });
           choicesWrap.appendChild(btn);
         });
 
@@ -1546,7 +1888,6 @@
 
     renderQuizItems();
 
-    // 「もう一度解く」ボタンでクイズのみリセットして再描画＋数式清書
     resetBtn.addEventListener('click', () => {
       renderQuizItems();
       renderMathSafely(quizListContainer);
@@ -1559,10 +1900,21 @@
   // --- 9. アプリの起動処理 ---
 
   async function initApp() {
-    // 1. まずブラウザに保存された学習記録を読み込みます
+    initImageModalEvents();
     loadProgress();
 
-    // 2. 単元の目次データ（data/units.json）を読み込みます
+    // 画面幅や向きが変わったときに数式のはみ出し表示とモーダル幅を再調整します
+    window.addEventListener(
+      'resize',
+      () => {
+        refreshMathOverflowStates(appRoot);
+        if (imageModal && !imageModal.hidden) {
+          applyImageModalZoom(state.modalZoom);
+        }
+      },
+      { passive: true }
+    );
+
     try {
       const data = await fetchJsonSafely('./data/units.json');
       if (!data || typeof data !== 'object' || !Array.isArray(data.units)) {
@@ -1586,16 +1938,13 @@
       return;
     }
 
-    // 3. ブラウザの「戻る」「進む」ボタン（ハッシュURL変化）に反応するよう登録します
     window.addEventListener('hashchange', () => {
       handleRoute();
     });
 
-    // 4. 現在のURLに合わせて最初の画面を表示します
     await handleRoute();
   }
 
-  // HTMLとKaTeXの読み込み準備が整ったらアプリを起動します
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', initApp);
   } else {
