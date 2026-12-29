@@ -1,0 +1,181 @@
+{
+  "id": "1-3",
+  "subject": "数I",
+  "title": "図形と計量",
+  "sections": {
+    "role": {
+      "heading": "① この単元の役割",
+      "paragraphs": [
+        "「図形と計量」は、角度と長さの関係を『三角比（$\\sin, \\cos, \\tan$）』という道具で結びつけ、直接測れない距離・高さ・面積を計算で求める単元です。",
+        "直角三角形から出発し、鈍角（$90^\\circ$ より大きい角）を含む一般の三角形や空間図形まで一気に扱えるようになります。ここで学ぶ発想は、数IIの三角関数や数Cのベクトルへそのままつながります。"
+      ]
+    },
+    "prerequisites": {
+      "heading": "② 前提となる単元・知識",
+      "note": "単元「1-1. [数I] 数と式」で学んだ根号（ルート）の計算と分母の有理化を使います。あわせて中学数学の直角三角形を思い出せれば準備万端です。",
+      "items": [
+        "単元 1-1（実数・根号・有理化）：$\\frac{1}{\\sqrt{2}} = \\frac{\\sqrt{2}}{2}$ のようなルートを含む分数計算と平方根の扱い",
+        "中学数学の補足：三平方の定理（$a^2 + b^2 = c^2$）と、$30^\\circ, 45^\\circ, 60^\\circ$ の直角三角形の辺の比（$1:2:\\sqrt{3}$、$1:1:\\sqrt{2}$）"
+      ]
+    },
+    "formulas": {
+      "heading": "③ 主要な公式と「操作の抽象化」",
+      "items": [
+        {
+          "title": "1. 三角比（$\\sin, \\cos, \\tan$）の定義と相互関係",
+          "abstraction": "角度 $\\theta$ が決まると、直角三角形の『辺の比』は大きさに関係なく1通りに決まります。さらに半径 $1$ の半円上の座標 $(\\cos\\theta, \\sin\\theta)$ として捉え直すことで、$90^\\circ < \\theta \\le 180^\\circ$ の鈍角にも自然に広げられます。",
+          "formulas": [
+            "$$\\tan\\theta = \\frac{\\sin\\theta}{\\cos\\theta} \\text{、} \\quad \\sin^2\\theta + \\cos^2\\theta = 1 \\text{、} \\quad 1 + \\tan^2\\theta = \\frac{1}{\\cos^2\\theta}$$",
+            "$$\\sin(180^\\circ - \\theta) = \\sin\\theta \\text{、} \\quad \\cos(180^\\circ - \\theta) = -\\cos\\theta \\text{、} \\quad \\tan(180^\\circ - \\theta) = -\\tan\\theta$$"
+          ],
+          "image": {
+            "src": "images/1-3-trig.svg",
+            "alt": "直角三角形の辺の比による三角比の定義と、半径1の半円上で鈍角のときcosθが負になることを示す図解",
+            "caption": "鋭角は直角三角形の比、鈍角は半円上の座標（x が cosθ、y が sinθ）で符号を判断します。"
+          },
+          "notes": "$\\sin, \\cos, \\tan$ のうち1つの値が分かれば、相互関係を使って残りの2つを計算できます。鈍角では $\\cos\\theta < 0$ になる点に注意しましょう。"
+        },
+        {
+          "title": "2. 正弦定理・余弦定理",
+          "abstraction": "直角三角形でない一般の三角形でも、分かっている辺と角のペアから残りの長さ・角度・外接円の半径を求める操作です。『向かい合う辺と角のペア』や『外接円の半径 $R$』が絡めば正弦定理、『2辺とその間の角』や『3辺すべて』が分かっていれば余弦定理を使います。",
+          "formulas": [
+            "$$\\text{正弦定理：} \\quad \\frac{a}{\\sin A} = \\frac{b}{\\sin B} = \\frac{c}{\\sin C} = 2R$$",
+            "$$\\text{余弦定理：} \\quad a^2 = b^2 + c^2 - 2bc\\cos A$$"
+          ],
+          "notes": "余弦定理は $A = 90^\\circ$ のとき $\\cos 90^\\circ = 0$ となり、三平方の定理 $a^2 = b^2 + c^2$ そのものに一致します。"
+        },
+        {
+          "title": "3. 図形の計量（三角形の面積と空間図形）",
+          "abstraction": "三角形の『高さ』を直接測る代わりに、斜めの辺と角度から $b\\sin A$ で高さを表す操作です。空間図形（立体）でも、必要な断面を平面の三角形として切り出せば、同じ公式がそのまま使えます。",
+          "formulas": [
+            "$$S = \\frac{1}{2}bc\\sin A = \\frac{1}{2}ca\\sin B = \\frac{1}{2}ab\\sin C$$"
+          ],
+          "notes": "3辺の長さだけが分かっている三角形の面積を求めるときは、まず余弦定理で $\\cos A$ を求め、次に $\\sin^2 A + \\cos^2 A = 1$ から $\\sin A$ を出して面積公式へ入れます。"
+        }
+      ]
+    },
+    "pitfalls": {
+      "heading": "④ つまずきやすいポイント・よくある誤解",
+      "items": [
+        {
+          "title": "鈍角（$90^\\circ < \\theta < 180^\\circ$）で $\\cos\\theta$ のマイナスを忘れるミス",
+          "detail": "$\\cos 120^\\circ$ を $\\frac{1}{2}$ としてしまうミスが多発します。半円の左半分では $x$ 座標が負なので、$\\cos 120^\\circ = -\\frac{1}{2}$、$\\sin 120^\\circ = \\frac{\\sqrt{3}}{2}$（$y$ 座標は正）と座標で思い出しましょう。"
+        },
+        {
+          "title": "正弦定理の右辺を $R$ にしてしまうミス",
+          "detail": "$\\frac{a}{\\sin A} = R$ ではなく、正しくは直径の『$2R$』です。求めた値を最後に $2$ で割り忘れないよう注意してください。"
+        },
+        {
+          "title": "余弦定理で $a^2$ のまま答えにしてしまうミス",
+          "detail": "余弦定理で最初に求まるのは長さの2乗 $a^2$ です。辺の長さ $a > 0$ を答えるときは、最後に必ず正の平方根 $\\sqrt{\\phantom{a}}$ をとる必要があります。"
+        },
+        {
+          "title": "正弦定理と余弦定理の使い分けに迷う",
+          "detail": "『向かい合う辺と角（例：$a$ と $A$）』や『外接円の半径 $R$』があれば正弦定理、『2辺とその間の角』や『3辺の長さ』が主役なら余弦定理、と最初に条件を丸で囲むと迷いません。"
+        }
+      ]
+    },
+    "examples": {
+      "heading": "⑤ 仕組みがわかる最小の例題",
+      "items": [
+        {
+          "id": "ex-1",
+          "title": "例題1：三角比の相互関係",
+          "problem": "$0^\\circ < \\theta < 90^\\circ$ で $\\sin\\theta = \\frac{3}{5}$ のとき、$\\cos\\theta$ と $\\tan\\theta$ の値を求めよ。",
+          "steps": [
+            "相互関係 $\\sin^2\\theta + \\cos^2\\theta = 1$ に $\\sin\\theta = \\frac{3}{5}$ を代入します：$$\\cos^2\\theta = 1 - \\left(\\frac{3}{5}\\right)^2 = 1 - \\frac{9}{25} = \\frac{16}{25}$$",
+            "$0^\\circ < \\theta < 90^\\circ$（鋭角）なので $\\cos\\theta > 0$ です。よって $\\cos\\theta = \\frac{4}{5}$ となります。",
+            "次に $\\tan\\theta = \\frac{\\sin\\theta}{\\cos\\theta}$ を使って計算します：$$\\tan\\theta = \\frac{3}{5} \\div \\frac{4}{5} = \\frac{3}{5} \\times \\frac{5}{4} = \\frac{3}{4}$$"
+          ],
+          "answer": "$\\cos\\theta = \\frac{4}{5}$、$\\tan\\theta = \\frac{3}{4}$"
+        },
+        {
+          "id": "ex-2",
+          "title": "例題2：鈍角の三角比",
+          "problem": "$\\sin 120^\\circ$、$\\cos 120^\\circ$、$\\tan 120^\\circ$ の値を求めよ。",
+          "steps": [
+            "$120^\\circ = 180^\\circ - 60^\\circ$ と見ます。鋭角の $60^\\circ$ では $\\sin 60^\\circ = \\frac{\\sqrt{3}}{2}$、$\\cos 60^\\circ = \\frac{1}{2}$、$\\tan 60^\\circ = \\sqrt{3}$ です。",
+            "鈍角では $\\sin$ は正のまま、$\\cos$ と $\\tan$ はマイナスがつきます：$$\\sin 120^\\circ = \\frac{\\sqrt{3}}{2} \\text{、} \\quad \\cos 120^\\circ = -\\frac{1}{2} \\text{、} \\quad \\tan 120^\\circ = -\\sqrt{3}$$"
+          ],
+          "answer": "$\\sin 120^\\circ = \\frac{\\sqrt{3}}{2}$、$\\cos 120^\\circ = -\\frac{1}{2}$、$\\tan 120^\\circ = -\\sqrt{3}$"
+        },
+        {
+          "id": "ex-3",
+          "title": "例題3：正弦定理で外接円の半径を求める",
+          "problem": "$\\triangle ABC$ において $a = 6$、$A = 30^\\circ$ のとき、外接円の半径 $R$ を求めよ。",
+          "steps": [
+            "向かい合う辺 $a$ と角 $A$ が分かっているので、正弦定理 $\\frac{a}{\\sin A} = 2R$ を使います。",
+            "$\\sin 30^\\circ = \\frac{1}{2}$ を代入して計算します：$$2R = \\frac{6}{\\sin 30^\\circ} = 6 \\div \\frac{1}{2} = 12$$",
+            "両辺を $2$ で割ると、$R = 6$ が得られます。"
+          ],
+          "answer": "$R = 6$"
+        },
+        {
+          "id": "ex-4",
+          "title": "例題4：余弦定理と三角形の面積",
+          "problem": "$\\triangle ABC$ において $b = 4$、$c = 5$、$A = 60^\\circ$ のとき、辺 $a$ の長さと面積 $S$ を求めよ。",
+          "steps": [
+            "2辺とその間の角が分かっているので、余弦定理で $a^2$ を求めます（$\\cos 60^\\circ = \\frac{1}{2}$）：$$a^2 = 4^2 + 5^2 - 2 \\times 4 \\times 5 \\times \\frac{1}{2} = 16 + 25 - 20 = 21$$",
+            "$a > 0$ より $a = \\sqrt{21}$ です。",
+            "面積は $S = \\frac{1}{2}bc\\sin A$ に $\\sin 60^\\circ = \\frac{\\sqrt{3}}{2}$ を代入して求めます：$$S = \\frac{1}{2} \\times 4 \\times 5 \\times \\frac{\\sqrt{3}}{2} = 5\\sqrt{3}$$"
+          ],
+          "answer": "$a = \\sqrt{21}$、$S = 5\\sqrt{3}$"
+        }
+      ]
+    }
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "topic": "三角比の相互関係",
+      "question": "$0^\\circ < \\theta < 90^\\circ$ で $\\cos\\theta = \\frac{5}{13}$ のとき、$\\sin\\theta$ の値として正しいのはどれか？",
+      "choices": [
+        "$\\frac{8}{13}$",
+        "$\\frac{12}{13}$",
+        "$\\frac{5}{12}$",
+        "$\\frac{13}{12}$"
+      ],
+      "answerIndex": 1,
+      "explanation": "$\\sin^2\\theta = 1 - \\left(\\frac{5}{13}\\right)^2 = 1 - \\frac{25}{169} = \\frac{144}{169}$ です。鋭角なので $\\sin\\theta > 0$ より $\\sin\\theta = \\frac{12}{13}$ となります。"
+    },
+    {
+      "id": "q2",
+      "topic": "鈍角の三角比",
+      "question": "$\\cos 150^\\circ$ の値として正しいのはどれか？",
+      "choices": [
+        "$\\frac{1}{2}$",
+        "$-\\frac{1}{2}$",
+        "$\\frac{\\sqrt{3}}{2}$",
+        "$-\\frac{\\sqrt{3}}{2}$"
+      ],
+      "answerIndex": 3,
+      "explanation": "$150^\\circ = 180^\\circ - 30^\\circ$ であり、鈍角の $\\cos$ は負になります。したがって $\\cos 150^\\circ = -\\cos 30^\\circ = -\\frac{\\sqrt{3}}{2}$ が正解です。"
+    },
+    {
+      "id": "q3",
+      "topic": "正弦定理",
+      "question": "$\\triangle ABC$ において $a = 8$、$A = 30^\\circ$ のとき、外接円の半径 $R$ として正しいのはどれか？",
+      "choices": [
+        "$8$",
+        "$4$",
+        "$16$",
+        "$8\\sqrt{3}$"
+      ],
+      "answerIndex": 0,
+      "explanation": "正弦定理より $2R = \\frac{a}{\\sin A} = \\frac{8}{1/2} = 16$ です。両辺を $2$ で割って $R = 8$ となります。"
+    },
+    {
+      "id": "q4",
+      "topic": "三角形の面積",
+      "question": "$\\triangle ABC$ において $b = 6$、$c = 4$、$A = 30^\\circ$ のとき、面積 $S$ として正しいのはどれか？",
+      "choices": [
+        "$12$",
+        "$6\\sqrt{3}$",
+        "$6$",
+        "$24$"
+      ],
+      "answerIndex": 2,
+      "explanation": "面積の公式 $S = \\frac{1}{2}bc\\sin A$ に代入すると、$S = \\frac{1}{2} \\times 6 \\times 4 \\times \\sin 30^\\circ = 12 \\times \\frac{1}{2} = 6$ となります。"
+    }
+  ]
+}

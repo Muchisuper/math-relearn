@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 340" role="img" aria-labelledby="title-calc desc-calc">
+  <title id="title-calc">微分のイメージ（接線の傾きと極値）と積分のイメージ（面積）</title>
+  <desc id="desc-calc">左に3次関数のグラフと極大・極小で接線の傾き f'(x) = 0 になる様子、右に曲線 y = f(x) と x 軸で囲まれた面積を表す定積分の図解</desc>
+
+  <!-- 背景 -->
+  <rect x="0" y="0" width="600" height="340" rx="12" fill="#f8fafc" />
+
+  <!-- 左パネル：微分（接線の傾きと増減・極値） -->
+  <rect x="14" y="14" width="280" height="312" rx="10" fill="#ffffff" stroke="#dbe2ea" stroke-width="2" />
+  <text x="154" y="44" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="700" fill="#1e293b">微分＝接線の傾き f'(x)</text>
+
+  <!-- 3次曲線（左上がり→極大(112, 118)→極小(198, 204)→右上がり） -->
+  <path d="M 48 228 C 68 156, 86 118, 112 118 C 142 118, 168 204, 198 204 C 224 204, 242 166, 260 94"
+        fill="none" stroke="#2563eb" stroke-width="4.5" stroke-linecap="round" />
+
+  <!-- 極大・極小の水平接線（f'(x)=0） -->
+  <line x1="74" y1="118" x2="150" y2="118" stroke="#f97316" stroke-width="3" stroke-dasharray="6 4" />
+  <circle cx="112" cy="118" r="6" fill="#f97316" stroke="#ffffff" stroke-width="2" />
+  <text x="112" y="96" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="700" fill="#ea580c">極大 (f'=0)</text>
+
+  <line x1="160" y1="204" x2="236" y2="204" stroke="#f97316" stroke-width="3" stroke-dasharray="6 4" />
+  <circle cx="198" cy="204" r="6" fill="#f97316" stroke="#ffffff" stroke-width="2" />
+  <text x="198" y="232" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="700" fill="#ea580c">極小 (f'=0)</text>
+
+  <!-- 増加・減少マーク -->
+  <text x="58" y="168" text-anchor="middle" font-family="sans-serif" font-size="17" font-weight="700" fill="#166534">↗ +</text>
+  <text x="155" y="172" text-anchor="middle" font-family="sans-serif" font-size="17" font-weight="700" fill="#991b1b">↘ -</text>
+  <text x="252" y="168" text-anchor="middle" font-family="sans-serif" font-size="17" font-weight="700" fill="#166534">↗ +</text>
+
+  <rect x="28" y="256" width="252" height="56" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+  <text x="154" y="280" text-anchor="middle" font-family="sans-serif" font-size="17" font-weight="700" fill="#1e293b">f'(x) &gt; 0 で増加、f'(x) &lt; 0 で減少</text>
+  <text x="154" y="303" text-anchor="middle" font-family="sans-serif" font-size="17" fill="#475569">傾き 0 の山・谷が極値</text>
+
+  <!-- 右パネル：定積分（囲まれた面積） -->
+  <rect x="306" y="14" width="280" height="312" rx="10" fill="#ffffff" stroke="#dbe2ea" stroke-width="2" />
+  <text x="446" y="44" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="700" fill="#1e293b">定積分＝囲まれた面積 S</text>
+
+  <!-- 座標軸 -->
+  <line x1="330" y1="216" x2="566" y2="216" stroke="#64748b" stroke-width="2.5" />
+  <polygon points="566,216 555,210 555,222" fill="#64748b" />
+  <text x="572" y="222" font-family="sans-serif" font-size="18" font-weight="700" fill="#475569">x</text>
+
+  <!-- 塗りつぶし面積（x=370〜510 の曲線下） -->
+  <path d="M 370 216 L 370 144 Q 440 76 510 124 L 510 216 Z" fill="#dbeafe" />
+
+  <!-- 曲線 y = f(x) -->
+  <path d="M 340 168 Q 440 62 544 148" fill="none" stroke="#2563eb" stroke-width="4.5" stroke-linecap="round" />
+  <text x="498" y="96" font-family="sans-serif" font-size="18" font-weight="700" fill="#1d4ed8">y = f(x)</text>
+
+  <!-- 区間境界線 a, b -->
+  <line x1="370" y1="144" x2="370" y2="216" stroke="#1d4ed8" stroke-width="2.5" stroke-dasharray="5 4" />
+  <line x1="510" y1="124" x2="510" y2="216" stroke="#1d4ed8" stroke-width="2.5" stroke-dasharray="5 4" />
+  <text x="370" y="240" text-anchor="middle" font-family="sans-serif" font-size="19" font-weight="700" fill="#1e293b">a</text>
+  <text x="510" y="240" text-anchor="middle" font-family="sans-serif" font-size="19" font-weight="700" fill="#1e293b">b</text>
+  <text x="440" y="176" text-anchor="middle" font-family="sans-serif" font-size="24" font-weight="700" fill="#1e3a8a">S</text>
+
+  <rect x="320" y="256" width="252" height="56" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5" />
+  <text x="446" y="280" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="700" fill="#1e3a8a">f(x) ≧ 0 ならそのまま積分</text>
+  <text x="446" y="303" text-anchor="middle" font-family="sans-serif" font-size="17" fill="#1d4ed8">x 軸より下はマイナスをつけて正に</text>
+</svg>

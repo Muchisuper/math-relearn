@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 340" role="img" aria-labelledby="title-vol desc-vol">
+  <title id="title-vol">回転体の体積（薄い円板の積み重ね）</title>
+  <desc id="desc-vol">曲線 y = f(x) を x 軸のまわりに1回転させた立体を、半径 y = f(x)・厚さ dx の薄い円板の積み重ねとして積分する図解</desc>
+
+  <!-- 背景 -->
+  <rect x="0" y="0" width="600" height="340" rx="12" fill="#f8fafc" />
+  <rect x="14" y="14" width="572" height="312" rx="10" fill="#ffffff" stroke="#dbe2ea" stroke-width="2" />
+
+  <text x="300" y="44" text-anchor="middle" font-family="sans-serif" font-size="21" font-weight="700" fill="#1e293b">回転体の体積＝薄い円板 π{f(x)}² dx の足し合わせ</text>
+
+  <!-- 回転体全体のうすい塗りつぶし（x=130〜460, x軸 y=164） -->
+  <path d="M 130 128 Q 290 76 460 92 L 460 236 Q 290 252 130 200 Z" fill="#eff6ff" />
+
+  <!-- 左端と右端の切り口楕円 -->
+  <ellipse cx="130" cy="164" rx="14" ry="36" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5" />
+  <ellipse cx="460" cy="164" rx="22" ry="72" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5" />
+
+  <!-- 上下の輪郭曲線 -->
+  <path d="M 130 128 Q 290 76 460 92" fill="none" stroke="#2563eb" stroke-width="4" />
+  <path d="M 130 200 Q 290 252 460 236" fill="none" stroke="#2563eb" stroke-width="3" stroke-dasharray="6 5" />
+
+  <!-- x 軸 -->
+  <line x1="56" y1="164" x2="544" y2="164" stroke="#64748b" stroke-width="2.5" />
+  <polygon points="544,164 532,158 532,170" fill="#64748b" />
+  <text x="556" y="170" font-family="sans-serif" font-size="20" font-weight="700" fill="#475569">x</text>
+
+  <!-- 切り出した1枚の薄い円板（x=295, 半径 ry=64） -->
+  <ellipse cx="295" cy="164" rx="18" ry="64" fill="#fed7aa" fill-opacity="0.8" stroke="#ea580c" stroke-width="3.5" />
+  <!-- 半径 y = f(x) の強調線 -->
+  <line x1="295" y1="164" x2="295" y2="100" stroke="#9a3412" stroke-width="3" />
+  <circle cx="295" cy="164" r="4" fill="#9a3412" />
+  <text x="352" y="138" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="700" fill="#9a3412">半径 y = f(x)</text>
+
+  <!-- ラベル a, b, 曲線名 -->
+  <text x="130" y="232" text-anchor="middle" font-family="sans-serif" font-size="19" font-weight="700" fill="#1e293b">a</text>
+  <text x="295" y="250" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="700" fill="#ea580c">厚さ dx</text>
+  <text x="460" y="256" text-anchor="middle" font-family="sans-serif" font-size="19" font-weight="700" fill="#1e293b">b</text>
+  <text x="210" y="90" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="700" fill="#1d4ed8">y = f(x)</text>
+
+  <!-- 下部まとめ -->
+  <rect x="44" y="268" width="512" height="44" rx="8" fill="#fff7ed" stroke="#fdba74" stroke-width="1.5" />
+  <text x="300" y="296" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="700" fill="#9a3412">1枚の面積 πy² を x = a から b まで積分 → V = π∫ y² dx</text>
+</svg>

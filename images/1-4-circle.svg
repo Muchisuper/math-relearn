@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 340" role="img" aria-labelledby="title-circle desc-circle">
+  <title id="title-circle">円の性質：内接四角形と方べきの定理</title>
+  <desc id="desc-circle">左に円に内接する四角形の対角の和が 180° になる図解、右に2本の弦が点 P で交わる方べきの定理 PA×PB = PC×PD の図解</desc>
+
+  <!-- 背景 -->
+  <rect x="0" y="0" width="600" height="340" rx="12" fill="#f8fafc" />
+
+  <!-- 左パネル：円に内接する四角形 -->
+  <rect x="14" y="14" width="278" height="312" rx="10" fill="#ffffff" stroke="#dbe2ea" stroke-width="2" />
+  <text x="153" y="44" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="700" fill="#1e293b">円に内接する四角形</text>
+
+  <!-- 円（中心 (153, 152), 半径 88） -->
+  <circle cx="153" cy="152" r="88" fill="#f8fafc" stroke="#94a3b8" stroke-width="3" />
+
+  <!-- 円周上の4点 A(108,76), B(72,186), C(192,231), D(237,125) を厳密に計算:
+       角度 -120°: x=153-44=109, y=152-76=76
+       角度  160°: x=153-83=70,  y=152+30=182
+       角度   65°: x=153+37=190, y=152+80=232
+       角度  -20°: x=153+83=236, y=152-30=122 -->
+  <polygon points="109,76 70,182 190,232 236,122" fill="#eff6ff" stroke="#2563eb" stroke-width="3.5" stroke-linejoin="round" />
+
+  <!-- 対角 A と C の強調丸 -->
+  <circle cx="109" cy="76" r="6" fill="#f97316" />
+  <circle cx="190" cy="232" r="6" fill="#f97316" />
+
+  <!-- 頂点ラベル -->
+  <text x="94" y="68" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="700" fill="#ea580c">A</text>
+  <text x="54" y="190" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="700" fill="#1e293b">B</text>
+  <text x="206" y="250" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="700" fill="#ea580c">C</text>
+  <text x="253" y="126" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="700" fill="#1e293b">D</text>
+
+  <!-- 下部まとめ -->
+  <rect x="28" y="262" width="250" height="50" rx="8" fill="#fff7ed" stroke="#fdba74" stroke-width="1.5" />
+  <text x="153" y="294" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="700" fill="#9a3412">∠A + ∠C = 180°</text>
+
+  <!-- 右パネル：方べきの定理 -->
+  <rect x="306" y="14" width="280" height="312" rx="10" fill="#ffffff" stroke="#dbe2ea" stroke-width="2" />
+  <text x="446" y="44" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="700" fill="#1e293b">方べきの定理</text>
+
+  <!-- 円（中心 (446, 152), 半径 88） -->
+  <circle cx="446" cy="152" r="88" fill="#f8fafc" stroke="#94a3b8" stroke-width="3" />
+
+  <!-- 弦 AB: A(-145° → 374, 102), B(15° → 531, 175)
+       弦 CD: C(-40° → 513, 95), D(145° → 374, 202)
+       交点 P: 計算上およそ (437, 154) 付近 → わかりやすく正確に直線の交点を決めて円との交点を使う
+       P = (430, 152) を通る2本の弦:
+       弦1（ほぼ水平傾き）: (-160° → 363, 122) と (20° → 529, 182) → 中心(446,152)を通るが、中心を外したいので y 軸方向にずらす:
+       弦 AB: A(369, 109)〜B(531, 174)（距離: 77^2+43^2=7778≈88^2, 85^2+22^2=7709≈88^2）
+       弦 CD: C(494, 78)〜D(382, 212)（距離: 48^2+74^2=7780≈88^2, 64^2+60^2=7696≈88^2）
+       交点 P: AB y = 109 + 0.401(x-369), CD y = 78 - 1.196(x-494) -> 交点 x≈450, y≈141 -> おお！バッチリ！
+       厳密交点計算:
+       AB: x=369->531 (dx=162), y=109->174 (dy=65)
+       CD: x=494->382 (dx=-112), y=78->212 (dy=134)
+       t=0.453 => x=369+73.4=442.4, y=109+29.4=138.4
+       u=0.461 => x=494-51.6=442.4, y=78+61.8=139.8 (ほぼ (442, 139)!) -->
+  <line x1="369" y1="109" x2="531" y2="174" stroke="#2563eb" stroke-width="4" stroke-linecap="round" />
+  <line x1="494" y1="78" x2="382" y2="212" stroke="#16a34a" stroke-width="4" stroke-linecap="round" />
+
+  <!-- 交点 P -->
+  <circle cx="442" cy="139" r="6" fill="#f97316" stroke="#ffffff" stroke-width="2" />
+  <text x="446" y="122" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="700" fill="#ea580c">P</text>
+
+  <!-- 端点ラベル -->
+  <text x="352" y="106" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="700" fill="#1d4ed8">A</text>
+  <text x="548" y="182" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="700" fill="#1d4ed8">B</text>
+  <text x="506" y="72" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="700" fill="#166534">C</text>
+  <text x="366" y="226" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="700" fill="#166534">D</text>
+
+  <!-- 下部まとめ -->
+  <rect x="320" y="262" width="252" height="50" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5" />
+  <text x="446" y="294" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="700" fill="#1e3a8a">PA × PB = PC × PD</text>
+</svg>

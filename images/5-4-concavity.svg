@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 340" role="img" aria-labelledby="title-conc desc-conc">
+  <title id="title-conc">第2次導関数によるグラフの凹凸と変曲点</title>
+  <desc id="desc-conc">f''(x) が負の区間で上に凸、f''(x) が正の区間で下に凸となり、凹凸が切り替わる点が変曲点であることを示す図解</desc>
+
+  <!-- 背景 -->
+  <rect x="0" y="0" width="600" height="340" rx="12" fill="#f8fafc" />
+  <rect x="14" y="14" width="572" height="312" rx="10" fill="#ffffff" stroke="#dbe2ea" stroke-width="2" />
+
+  <text x="300" y="44" text-anchor="middle" font-family="sans-serif" font-size="21" font-weight="700" fill="#1e293b">第2次導関数 f''(x) とグラフの凹凸・変曲点</text>
+
+  <!-- 変曲点の縦境界線（x = 300） -->
+  <line x1="300" y1="68" x2="300" y2="256" stroke="#f97316" stroke-width="2.5" stroke-dasharray="6 5" />
+
+  <!-- 左半分：上に凸（f''(x) < 0）の背景うす塗り -->
+  <rect x="34" y="68" width="264" height="184" rx="6" fill="#fff7ed" opacity="0.55" />
+  <!-- 右半分：下に凸（f''(x) > 0）の背景うす塗り -->
+  <rect x="302" y="68" width="264" height="184" rx="6" fill="#eff6ff" opacity="0.55" />
+
+  <!-- 曲線本体：左は上に凸（極大を経て下がる）、(300, 162) で変曲点、右は下に凸（極小を経て上がる） -->
+  <path d="M 62 216 C 110 88, 220 96, 300 162" fill="none" stroke="#ea580c" stroke-width="5" stroke-linecap="round" />
+  <path d="M 300 162 C 380 228, 490 236, 538 108" fill="none" stroke="#2563eb" stroke-width="5" stroke-linecap="round" />
+
+  <!-- 変曲点マーク -->
+  <circle cx="300" cy="162" r="8" fill="#16a34a" stroke="#ffffff" stroke-width="2.5" />
+  <rect x="234" y="92" width="132" height="34" rx="8" fill="#f0fdf4" stroke="#86efac" stroke-width="2" />
+  <text x="300" y="115" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="700" fill="#166534">変曲点 (f''=0)</text>
+
+  <!-- 左右ラベル -->
+  <text x="150" y="218" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="700" fill="#9a3412">上に凸</text>
+  <text x="150" y="242" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="700" fill="#c2410c">f''(x) &lt; 0</text>
+
+  <text x="450" y="114" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="700" fill="#1e3a8a">下に凸</text>
+  <text x="450" y="138" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="700" fill="#1d4ed8">f''(x) &gt; 0</text>
+
+  <!-- 下部まとめ -->
+  <rect x="34" y="266" width="532" height="44" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+  <text x="300" y="294" text-anchor="middle" font-family="sans-serif" font-size="17" font-weight="700" fill="#1e293b">f''(x) の符号がプラス⇔マイナスと切り替わる場所が変曲点</text>
+</svg>

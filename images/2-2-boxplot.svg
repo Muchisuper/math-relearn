@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 340" role="img" aria-labelledby="title-box desc-box">
+  <title id="title-box">箱ひげ図の読み方と散布図の相関</title>
+  <desc id="desc-box">上段に箱ひげ図の最小値・第1四分位数 Q1・中央値 Q2・第3四分位数 Q3・最大値と四分位範囲 IQR を示し、下段に正の相関と負の相関の散布図を比較する図解</desc>
+
+  <!-- 背景 -->
+  <rect x="0" y="0" width="600" height="340" rx="12" fill="#f8fafc" />
+
+  <!-- 上段パネル：箱ひげ図 -->
+  <rect x="14" y="14" width="572" height="162" rx="10" fill="#ffffff" stroke="#dbe2ea" stroke-width="2" />
+  <text x="300" y="42" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="700" fill="#1e293b">箱ひげ図の読み方（データを4等分する）</text>
+
+  <!-- ひげ（最小 76 〜 Q1 176、Q3 396 〜 最大 520） -->
+  <line x1="76" y1="98" x2="176" y2="98" stroke="#475569" stroke-width="3.5" />
+  <line x1="76" y1="82" x2="76" y2="114" stroke="#475569" stroke-width="3.5" />
+  <line x1="396" y1="98" x2="520" y2="98" stroke="#475569" stroke-width="3.5" />
+  <line x1="520" y1="82" x2="520" y2="114" stroke="#475569" stroke-width="3.5" />
+
+  <!-- 箱（Q1=176 〜 Q3=396, 中央値 Q2=272） -->
+  <rect x="176" y="72" width="220" height="52" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="3.5" />
+  <line x1="272" y1="72" x2="272" y2="124" stroke="#f97316" stroke-width="4.5" />
+
+  <!-- 各位置ラベル -->
+  <text x="76" y="146" text-anchor="middle" font-family="sans-serif" font-size="17" font-weight="700" fill="#475569">最小値</text>
+  <text x="176" y="146" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="700" fill="#1d4ed8">Q1</text>
+  <text x="272" y="146" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="700" fill="#ea580c">中央値 Q2</text>
+  <text x="396" y="146" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="700" fill="#1d4ed8">Q3</text>
+  <text x="520" y="146" text-anchor="middle" font-family="sans-serif" font-size="17" font-weight="700" fill="#475569">最大値</text>
+
+  <!-- IQR のカッコ -->
+  <text x="286" y="65" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="700" fill="#1e3a8a">← 四分位範囲 IQR = Q3 - Q1 →</text>
+
+  <!-- 下段左：正の相関 -->
+  <rect x="14" y="188" width="278" height="138" rx="10" fill="#ffffff" stroke="#dbe2ea" stroke-width="2" />
+  <text x="153" y="216" text-anchor="middle" font-family="sans-serif" font-size="19" font-weight="700" fill="#1d4ed8">正の相関（r が +1 に近い）</text>
+  <line x1="56" y1="304" x2="250" y2="304" stroke="#64748b" stroke-width="2" />
+  <line x1="56" y1="304" x2="56" y2="228" stroke="#64748b" stroke-width="2" />
+  <!-- 右上がりの点群 -->
+  <circle cx="82" cy="292" r="5" fill="#2563eb" />
+  <circle cx="104" cy="282" r="5" fill="#2563eb" />
+  <circle cx="122" cy="286" r="5" fill="#2563eb" />
+  <circle cx="144" cy="268" r="5" fill="#2563eb" />
+  <circle cx="166" cy="262" r="5" fill="#2563eb" />
+  <circle cx="188" cy="252" r="5" fill="#2563eb" />
+  <circle cx="212" cy="242" r="5" fill="#2563eb" />
+  <circle cx="232" cy="236" r="5" fill="#2563eb" />
+
+  <!-- 下段右：負の相関 -->
+  <rect x="308" y="188" width="278" height="138" rx="10" fill="#ffffff" stroke="#dbe2ea" stroke-width="2" />
+  <text x="447" y="216" text-anchor="middle" font-family="sans-serif" font-size="19" font-weight="700" fill="#ea580c">負の相関（r が -1 に近い）</text>
+  <line x1="350" y1="304" x2="544" y2="304" stroke="#64748b" stroke-width="2" />
+  <line x1="350" y1="304" x2="350" y2="228" stroke="#64748b" stroke-width="2" />
+  <!-- 右下がりの点群 -->
+  <circle cx="376" cy="238" r="5" fill="#f97316" />
+  <circle cx="398" cy="246" r="5" fill="#f97316" />
+  <circle cx="418" cy="252" r="5" fill="#f97316" />
+  <circle cx="440" cy="264" r="5" fill="#f97316" />
+  <circle cx="462" cy="268" r="5" fill="#f97316" />
+  <circle cx="484" cy="280" r="5" fill="#f97316" />
+  <circle cx="506" cy="286" r="5" fill="#f97316" />
+  <circle cx="526" cy="294" r="5" fill="#f97316" />
+</svg>

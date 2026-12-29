@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 340" role="img" aria-labelledby="title-cc desc-cc">
+  <title id="title-cc">楕円と複素数平面の極形式</title>
+  <desc id="desc-cc">左に2つの焦点をもつ楕円の標準形、右に実軸と虚軸からなる複素数平面上で点 z を距離 r と偏角 θ で表す極形式の図解</desc>
+
+  <!-- 背景 -->
+  <rect x="0" y="0" width="600" height="340" rx="12" fill="#f8fafc" />
+
+  <!-- 左パネル：楕円 -->
+  <rect x="14" y="14" width="280" height="312" rx="10" fill="#ffffff" stroke="#dbe2ea" stroke-width="2" />
+  <text x="154" y="44" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="700" fill="#1e293b">楕円（2次曲線）</text>
+
+  <!-- 座標軸（中心 O=(154, 156)） -->
+  <line x1="34" y1="156" x2="276" y2="156" stroke="#64748b" stroke-width="2" />
+  <polygon points="276,156 266,151 266,161" fill="#64748b" />
+  <text x="278" y="176" text-anchor="middle" font-family="sans-serif" font-size="17" fill="#475569">x</text>
+
+  <line x1="154" y1="242" x2="154" y2="70" stroke="#64748b" stroke-width="2" />
+  <polygon points="154,70 149,80 159,80" fill="#64748b" />
+  <text x="168" y="80" font-family="sans-serif" font-size="17" fill="#475569">y</text>
+
+  <!-- 楕円（rx=96, ry=62） -->
+  <ellipse cx="154" cy="156" rx="96" ry="62" fill="#eff6ff" stroke="#2563eb" stroke-width="4" />
+
+  <!-- 2つの焦点 F, F' -->
+  <circle cx="96" cy="156" r="5.5" fill="#f97316" />
+  <circle cx="212" cy="156" r="5.5" fill="#f97316" />
+  <text x="96" y="180" text-anchor="middle" font-family="sans-serif" font-size="17" font-weight="700" fill="#ea580c">F'(-c,0)</text>
+  <text x="212" y="180" text-anchor="middle" font-family="sans-serif" font-size="17" font-weight="700" fill="#ea580c">F(c,0)</text>
+
+  <!-- 頂点 a, b -->
+  <text x="258" y="148" text-anchor="middle" font-family="sans-serif" font-size="17" font-weight="700" fill="#1d4ed8">a</text>
+  <text x="166" y="90" font-family="sans-serif" font-size="17" font-weight="700" fill="#1d4ed8">b</text>
+
+  <rect x="28" y="256" width="252" height="56" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+  <text x="154" y="280" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="700" fill="#1e293b">x²/a² + y²/b² = 1</text>
+  <text x="154" y="303" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#475569">2焦点からの距離の和 = 2a</text>
+
+  <!-- 右パネル：複素数平面と極形式 -->
+  <rect x="306" y="14" width="280" height="312" rx="10" fill="#ffffff" stroke="#dbe2ea" stroke-width="2" />
+  <text x="446" y="44" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="700" fill="#1e293b">複素数平面と極形式</text>
+
+  <!-- 実軸・虚軸（原点 O=(366, 214)） -->
+  <line x1="326" y1="214" x2="564" y2="214" stroke="#64748b" stroke-width="2.5" />
+  <polygon points="564,214 553,208 553,220" fill="#64748b" />
+  <text x="556" y="236" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="700" fill="#475569">実軸</text>
+
+  <line x1="366" y1="242" x2="366" y2="74" stroke="#64748b" stroke-width="2.5" />
+  <polygon points="366,74 360,85 372,85" fill="#64748b" />
+  <text x="394" y="84" font-family="sans-serif" font-size="16" font-weight="700" fill="#475569">虚軸</text>
+  <text x="350" y="232" font-family="sans-serif" font-size="17" fill="#475569">O</text>
+
+  <!-- 点 z = a + bi -> (496, 114) -->
+  <line x1="366" y1="214" x2="496" y2="114" stroke="#2563eb" stroke-width="4" />
+  <line x1="496" y1="114" x2="496" y2="214" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5 4" />
+  <line x1="366" y1="114" x2="496" y2="114" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5 4" />
+  <circle cx="496" cy="114" r="6.5" fill="#f97316" stroke="#ffffff" stroke-width="2" />
+
+  <!-- 偏角 θ の弧 -->
+  <path d="M 412 214 A 46 46 0 0 0 402 186" fill="none" stroke="#f97316" stroke-width="3" />
+  <text x="424" y="200" font-family="sans-serif" font-size="19" font-weight="700" fill="#ea580c">θ</text>
+  <text x="420" y="154" font-family="sans-serif" font-size="20" font-weight="700" fill="#1d4ed8">r</text>
+  <text x="502" y="102" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="700" fill="#9a3412">z = a + bi</text>
+  <text x="496" y="236" text-anchor="middle" font-family="sans-serif" font-size="17" fill="#1e293b">a</text>
+  <text x="348" y="120" text-anchor="middle" font-family="sans-serif" font-size="17" fill="#1e293b">b</text>
+
+  <rect x="320" y="256" width="252" height="56" rx="8" fill="#fff7ed" stroke="#fdba74" stroke-width="1.5" />
+  <text x="446" y="280" text-anchor="middle" font-family="sans-serif" font-size="17" font-weight="700" fill="#9a3412">z = r(cosθ + i sinθ)</text>
+  <text x="446" y="303" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#9a3412">掛け算＝大きさ倍＋角度回転</text>
+</svg>

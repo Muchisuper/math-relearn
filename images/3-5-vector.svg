@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 340" role="img" aria-labelledby="title-vec desc-vec">
+  <title id="title-vec">ベクトルの和・差と内積・垂直条件</title>
+  <desc id="desc-vec">左に矢印のつなぎ方によるベクトルの和 a+b と差 b-a、右になす角 θ による内積と垂直条件 a・b = 0 を示す図解</desc>
+
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb" />
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a" />
+    </marker>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f97316" />
+    </marker>
+  </defs>
+
+  <!-- 背景 -->
+  <rect x="0" y="0" width="600" height="340" rx="12" fill="#f8fafc" />
+
+  <!-- 左パネル：ベクトルの和と差 -->
+  <rect x="14" y="14" width="280" height="312" rx="10" fill="#ffffff" stroke="#dbe2ea" stroke-width="2" />
+  <text x="154" y="44" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="700" fill="#1e293b">ベクトルの和（矢印をつなぐ）</text>
+
+  <!-- 平行四辺形：O=(54, 214), A=(184, 214), B=(114, 114), C=(244, 114) -->
+  <line x1="184" y1="214" x2="244" y2="114" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5 5" />
+  <line x1="114" y1="114" x2="244" y2="114" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5 5" />
+
+  <!-- a -->
+  <line x1="54" y1="214" x2="180" y2="214" stroke="#2563eb" stroke-width="4" marker-end="url(#arrow-blue)" />
+  <text x="118" y="240" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="700" fill="#1d4ed8">a</text>
+
+  <!-- b -->
+  <line x1="54" y1="214" x2="112" y2="118" stroke="#16a34a" stroke-width="4" marker-end="url(#arrow-green)" />
+  <text x="66" y="156" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="700" fill="#166534">b</text>
+
+  <!-- a + b -->
+  <line x1="54" y1="214" x2="240" y2="117" stroke="#f97316" stroke-width="4.5" marker-end="url(#arrow-orange)" />
+  <text x="176" y="152" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="700" fill="#ea580c">a + b</text>
+
+  <rect x="28" y="256" width="252" height="56" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+  <text x="154" y="280" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="700" fill="#1e293b">成分ならそのまま足し引き</text>
+  <text x="154" y="303" text-anchor="middle" font-family="sans-serif" font-size="17" fill="#475569">AB = OB - OA（終点 − 始点）</text>
+
+  <!-- 右パネル：内積と垂直条件 -->
+  <rect x="306" y="14" width="280" height="312" rx="10" fill="#ffffff" stroke="#dbe2ea" stroke-width="2" />
+  <text x="446" y="44" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="700" fill="#1e293b">内積と垂直条件</text>
+
+  <!-- 始点 O=(350, 214) -->
+  <line x1="350" y1="214" x2="532" y2="214" stroke="#2563eb" stroke-width="4" marker-end="url(#arrow-blue)" />
+  <text x="446" y="240" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="700" fill="#1d4ed8">a</text>
+
+  <line x1="350" y1="214" x2="438" y2="104" stroke="#16a34a" stroke-width="4" marker-end="url(#arrow-green)" />
+  <text x="382" y="144" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="700" fill="#166534">b</text>
+
+  <!-- なす角 θ -->
+  <path d="M 398 214 A 48 48 0 0 0 381 176" fill="none" stroke="#f97316" stroke-width="3" />
+  <text x="410" y="198" font-family="sans-serif" font-size="20" font-weight="700" fill="#ea580c">θ</text>
+
+  <!-- 下部まとめ -->
+  <rect x="320" y="256" width="252" height="56" rx="8" fill="#fff7ed" stroke="#fdba74" stroke-width="1.5" />
+  <text x="446" y="280" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="700" fill="#9a3412">a・b = |a||b|cosθ</text>
+  <text x="446" y="303" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="700" fill="#9a3412">垂直（90°）なら a・b = 0</text>
+</svg>

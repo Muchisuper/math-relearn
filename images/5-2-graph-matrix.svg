@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 340" role="img" aria-labelledby="title-gm desc-gm">
+  <title id="title-gm">離散グラフ（ネットワーク）と行列による表現</title>
+  <desc id="desc-gm">左に頂点 A, B, C, D とそれらを結ぶ辺で表された離散グラフ、右にそのつながりを 0 と 1 の表（隣接行列）へ変換した図解</desc>
+
+  <!-- 背景 -->
+  <rect x="0" y="0" width="600" height="340" rx="12" fill="#f8fafc" />
+
+  <!-- 左パネル：離散グラフ -->
+  <rect x="14" y="14" width="276" height="312" rx="10" fill="#ffffff" stroke="#dbe2ea" stroke-width="2" />
+  <text x="152" y="44" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="700" fill="#1e293b">離散グラフ（ネットワーク）</text>
+
+  <!-- 辺（A-B, A-C, B-C, B-D, C-D）：次数 A:2, B:3, C:3, D:2 -->
+  <line x1="78" y1="112" x2="226" y2="112" stroke="#2563eb" stroke-width="4" />
+  <line x1="78" y1="112" x2="78" y2="216" stroke="#2563eb" stroke-width="4" />
+  <line x1="226" y1="112" x2="78" y2="216" stroke="#2563eb" stroke-width="4" />
+  <line x1="226" y1="112" x2="226" y2="216" stroke="#2563eb" stroke-width="4" />
+  <line x1="78" y1="216" x2="226" y2="216" stroke="#2563eb" stroke-width="4" />
+
+  <!-- 頂点 -->
+  <circle cx="78" cy="112" r="22" fill="#eff6ff" stroke="#2563eb" stroke-width="3.5" />
+  <text x="78" y="119" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="700" fill="#1e3a8a">A</text>
+
+  <circle cx="226" cy="112" r="22" fill="#fff7ed" stroke="#f97316" stroke-width="3.5" />
+  <text x="226" y="119" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="700" fill="#9a3412">B</text>
+
+  <circle cx="78" cy="216" r="22" fill="#fff7ed" stroke="#f97316" stroke-width="3.5" />
+  <text x="78" y="223" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="700" fill="#9a3412">C</text>
+
+  <circle cx="226" cy="216" r="22" fill="#eff6ff" stroke="#2563eb" stroke-width="3.5" />
+  <text x="226" y="223" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="700" fill="#1e3a8a">D</text>
+
+  <rect x="28" y="256" width="248" height="56" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+  <text x="152" y="280" text-anchor="middle" font-family="sans-serif" font-size="17" font-weight="700" fill="#1e293b">次数：A=2, B=3, C=3, D=2</text>
+  <text x="152" y="303" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#ea580c">奇点が2個 → 一筆書き可能！</text>
+
+  <!-- 右パネル：隣接行列 -->
+  <rect x="306" y="14" width="280" height="312" rx="10" fill="#ffffff" stroke="#dbe2ea" stroke-width="2" />
+  <text x="446" y="44" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="700" fill="#1e293b">行列での表現（隣接行列）</text>
+
+  <!-- 列見出し -->
+  <text x="394" y="88" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="700" fill="#475569">A</text>
+  <text x="434" y="88" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="700" fill="#475569">B</text>
+  <text x="474" y="88" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="700" fill="#475569">C</text>
+  <text x="514" y="88" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="700" fill="#475569">D</text>
+
+  <!-- 行見出し -->
+  <text x="342" y="122" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="700" fill="#475569">A</text>
+  <text x="342" y="156" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="700" fill="#475569">B</text>
+  <text x="342" y="190" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="700" fill="#475569">C</text>
+  <text x="342" y="224" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="700" fill="#475569">D</text>
+
+  <!-- 行列カッコ -->
+  <path d="M 374 100 L 364 100 L 364 234 L 374 234" fill="none" stroke="#1e293b" stroke-width="3" />
+  <path d="M 534 100 L 544 100 L 544 234 L 534 234" fill="none" stroke="#1e293b" stroke-width="3" />
+
+  <!-- 行列の中身（つながりがあれば 1、なければ 0） -->
+  <text x="394" y="122" text-anchor="middle" font-family="sans-serif" font-size="20" fill="#94a3b8">0</text>
+  <text x="434" y="122" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="700" fill="#2563eb">1</text>
+  <text x="474" y="122" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="700" fill="#2563eb">1</text>
+  <text x="514" y="122" text-anchor="middle" font-family="sans-serif" font-size="20" fill="#94a3b8">0</text>
+
+  <text x="394" y="156" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="700" fill="#2563eb">1</text>
+  <text x="434" y="156" text-anchor="middle" font-family="sans-serif" font-size="20" fill="#94a3b8">0</text>
+  <text x="474" y="156" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="700" fill="#2563eb">1</text>
+  <text x="514" y="156" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="700" fill="#2563eb">1</text>
+
+  <text x="394" y="190" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="700" fill="#2563eb">1</text>
+  <text x="434" y="190" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="700" fill="#2563eb">1</text>
+  <text x="474" y="190" text-anchor="middle" font-family="sans-serif" font-size="20" fill="#94a3b8">0</text>
+  <text x="514" y="190" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="700" fill="#2563eb">1</text>
+
+  <text x="394" y="224" text-anchor="middle" font-family="sans-serif" font-size="20" fill="#94a3b8">0</text>
+  <text x="434" y="224" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="700" fill="#2563eb">1</text>
+  <text x="474" y="224" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="700" fill="#2563eb">1</text>
+  <text x="514" y="224" text-anchor="middle" font-family="sans-serif" font-size="20" fill="#94a3b8">0</text>
+
+  <rect x="320" y="256" width="252" height="56" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5" />
+  <text x="446" y="280" text-anchor="middle" font-family="sans-serif" font-size="17" font-weight="700" fill="#1e3a8a">辺あり = 1、辺なし = 0</text>
+  <text x="446" y="303" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#1d4ed8">図を数表にして計算できる</text>
+</svg>

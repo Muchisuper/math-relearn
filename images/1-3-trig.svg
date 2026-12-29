@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 340" role="img" aria-labelledby="title-trig desc-trig">
+  <title id="title-trig">三角比の定義（直角三角形と半円）</title>
+  <desc id="desc-trig">左に直角三角形の辺 r, x, y による sin, cos, tan の定義、右に半径 1 の半円上の点 (cosθ, sinθ) と鈍角での符号を示す図解</desc>
+
+  <!-- 背景 -->
+  <rect x="0" y="0" width="600" height="340" rx="12" fill="#f8fafc" />
+
+  <!-- 左パネル：直角三角形（鋭角） -->
+  <rect x="14" y="14" width="278" height="312" rx="10" fill="#ffffff" stroke="#dbe2ea" stroke-width="2" />
+  <text x="153" y="44" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="700" fill="#1e293b">直角三角形での定義</text>
+
+  <!-- 直角三角形：左下(50, 215), 右下(246, 215), 右上(246, 85) -->
+  <polygon points="50,215 246,215 246,85" fill="#eff6ff" stroke="#2563eb" stroke-width="4" stroke-linejoin="round" />
+  <!-- 直角マーク -->
+  <polyline points="228,215 228,197 246,197" fill="none" stroke="#1e293b" stroke-width="2.5" />
+  <!-- 角 θ の弧 -->
+  <path d="M 92 215 A 42 42 0 0 0 85 192" fill="none" stroke="#f97316" stroke-width="3" />
+  <text x="102" y="206" font-family="sans-serif" font-size="20" font-weight="700" fill="#ea580c">θ</text>
+
+  <!-- 辺ラベル -->
+  <text x="132" y="136" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="700" fill="#1d4ed8">斜辺 r</text>
+  <text x="148" y="242" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="700" fill="#1e293b">底辺 x</text>
+  <text x="268" y="156" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="700" fill="#1e293b">高さ</text>
+  <text x="268" y="178" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="700" fill="#1e293b">y</text>
+
+  <!-- 下部まとめ -->
+  <rect x="28" y="256" width="250" height="56" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+  <text x="153" y="280" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="700" fill="#1e293b">sinθ = y/r　cosθ = x/r</text>
+  <text x="153" y="303" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="700" fill="#1e293b">tanθ = y/x</text>
+
+  <!-- 右パネル：半径1の半円（鈍角への拡張） -->
+  <rect x="306" y="14" width="280" height="312" rx="10" fill="#ffffff" stroke="#dbe2ea" stroke-width="2" />
+  <text x="446" y="44" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="700" fill="#1e293b">半円（鈍角 90°〜180°）</text>
+
+  <!-- 座標軸（中心 O=(446, 224), 半径 R=104） -->
+  <line x1="322" y1="224" x2="572" y2="224" stroke="#64748b" stroke-width="2.5" />
+  <polygon points="572,224 561,218 561,230" fill="#64748b" />
+  <text x="572" y="246" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="700" fill="#475569">x</text>
+
+  <line x1="446" y1="244" x2="446" y2="86" stroke="#64748b" stroke-width="2.5" />
+  <polygon points="446,86 440,97 452,97" fill="#64748b" />
+  <text x="462" y="96" font-family="sans-serif" font-size="18" font-weight="700" fill="#475569">y</text>
+
+  <!-- 半径1の半円 -->
+  <path d="M 342 224 A 104 104 0 0 1 550 224" fill="none" stroke="#94a3b8" stroke-width="3" />
+  <text x="342" y="246" text-anchor="middle" font-family="sans-serif" font-size="18" fill="#475569">-1</text>
+  <text x="446" y="246" text-anchor="middle" font-family="sans-serif" font-size="18" fill="#475569">O</text>
+  <text x="550" y="246" text-anchor="middle" font-family="sans-serif" font-size="18" fill="#475569">1</text>
+
+  <!-- 鈍角 θ=130° の動径：x = 446 + 104*cos130° ≈ 379, y = 224 - 104*sin130° ≈ 144 -->
+  <line x1="446" y1="224" x2="379" y2="144" stroke="#2563eb" stroke-width="4" />
+  <line x1="379" y1="144" x2="379" y2="224" stroke="#f97316" stroke-width="2" stroke-dasharray="5 5" />
+  <circle cx="379" cy="144" r="6" fill="#f97316" stroke="#ffffff" stroke-width="2" />
+
+  <!-- 鈍角の弧 -->
+  <path d="M 480 224 A 34 34 0 0 0 424 198" fill="none" stroke="#f97316" stroke-width="3" />
+  <text x="466" y="190" font-family="sans-serif" font-size="18" font-weight="700" fill="#ea580c">θ</text>
+
+  <!-- 点の座標ラベル -->
+  <text x="380" y="128" text-anchor="middle" font-family="sans-serif" font-size="17" font-weight="700" fill="#1d4ed8">(cosθ, sinθ)</text>
+
+  <!-- 下部まとめ -->
+  <rect x="320" y="256" width="252" height="56" rx="8" fill="#fff7ed" stroke="#fdba74" stroke-width="1.5" />
+  <text x="446" y="280" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="700" fill="#9a3412">鈍角は x 座標が負</text>
+  <text x="446" y="303" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="700" fill="#9a3412">cosθ &lt; 0、sinθ &gt; 0</text>
+</svg>

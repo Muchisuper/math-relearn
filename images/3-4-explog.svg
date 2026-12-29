@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 340" role="img" aria-labelledby="title-explog desc-explog">
+  <title id="title-explog">指数関数と対数関数のグラフ（y = x に関して対称）</title>
+  <desc id="desc-explog">底 a &gt; 1 のとき、指数関数 y = a^x は点 (0, 1) を通り、対数関数 y = log_a x は点 (1, 0) を通り、2つのグラフが直線 y = x に関して対称であることを示す図解</desc>
+
+  <!-- 背景 -->
+  <rect x="0" y="0" width="600" height="340" rx="12" fill="#f8fafc" />
+  <rect x="14" y="14" width="572" height="312" rx="10" fill="#ffffff" stroke="#dbe2ea" stroke-width="2" />
+
+  <text x="300" y="44" text-anchor="middle" font-family="sans-serif" font-size="21" font-weight="700" fill="#1e293b">指数関数と対数関数のグラフ（a &gt; 1 のとき）</text>
+
+  <!-- 座標軸：原点 O=(210, 232)、1目盛り = 48px -->
+  <line x1="68" y1="232" x2="544" y2="232" stroke="#64748b" stroke-width="2.5" />
+  <polygon points="544,232 532,226 532,238" fill="#64748b" />
+  <text x="554" y="238" font-family="sans-serif" font-size="20" font-weight="700" fill="#475569">x</text>
+
+  <line x1="210" y1="312" x2="210" y2="66" stroke="#64748b" stroke-width="2.5" />
+  <polygon points="210,66 204,77 216,77" fill="#64748b" />
+  <text x="192" y="76" font-family="sans-serif" font-size="20" font-weight="700" fill="#475569">y</text>
+  <text x="194" y="252" text-anchor="middle" font-family="sans-serif" font-size="18" fill="#475569">O</text>
+
+  <!-- 対称軸 y = x（傾き1: (140, 302) -> (376, 66)） -->
+  <line x1="140" y1="302" x2="376" y2="66" stroke="#94a3b8" stroke-width="2.5" stroke-dasharray="7 6" />
+  <text x="394" y="84" font-family="sans-serif" font-size="18" font-weight="700" fill="#64748b">y = x</text>
+
+  <!-- 指数関数 y = 2^x（青）:
+       x=-2 -> (114, 220), x=-1 -> (162, 208), x=0 -> (210, 184), x=1 -> (258, 136), x=1.7 -> (292, 76) -->
+  <path d="M 86 226 C 146 222, 186 208, 210 184 C 242 152, 266 122, 292 72"
+        fill="none" stroke="#2563eb" stroke-width="4.5" stroke-linecap="round" />
+  <circle cx="210" cy="184" r="6" fill="#2563eb" stroke="#ffffff" stroke-width="2" />
+  <text x="164" y="176" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="700" fill="#1d4ed8">(0, 1)</text>
+  <text x="116" y="114" font-family="sans-serif" font-size="20" font-weight="700" fill="#1d4ed8">y = a^x</text>
+
+  <!-- 対数関数 y = log_2 x（オレンジ）：y=2^x の (x,y) を y=x で折り返し
+       y=-1.6 -> (226, 308), y=-1 -> (234, 280), y=0 -> (258, 232), y=1 -> (306, 184), y=2 -> (402, 136), y=2.5 -> (482, 112) -->
+  <path d="M 224 308 C 230 272, 240 250, 258 232 C 292 198, 344 162, 476 116"
+        fill="none" stroke="#f97316" stroke-width="4.5" stroke-linecap="round" />
+  <circle cx="258" cy="232" r="6" fill="#f97316" stroke="#ffffff" stroke-width="2" />
+  <text x="278" y="258" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="700" fill="#ea580c">(1, 0)</text>
+  <text x="412" y="182" font-family="sans-serif" font-size="20" font-weight="700" fill="#ea580c">y = log_a x</text>
+
+  <!-- 右下の要点メモ -->
+  <rect x="336" y="250" width="234" height="62" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+  <text x="453" y="276" text-anchor="middle" font-family="sans-serif" font-size="17" font-weight="700" fill="#1e293b">逆の操作（y = x 対称）</text>
+  <text x="453" y="300" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#475569">a &gt; 1 ではどちらも単調増加</text>
+</svg>

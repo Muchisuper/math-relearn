@@ -1,0 +1,345 @@
+{
+  "version": 1,
+  "curriculum": "高等学校学習指導要領（2022年度〜実施）",
+  "phases": [
+    {
+      "phase": 1,
+      "title": "Phase 1：計算・関数・図形の土台",
+      "goal": "高校数学全体でくり返し使う式の扱い・関数・三角比・図形の基本を固める"
+    },
+    {
+      "phase": 2,
+      "title": "Phase 2：確率・データ・整数の思考法",
+      "goal": "数え上げ・データの読み取り・整数の性質など、数I・Aの思考ツールをそろえる"
+    },
+    {
+      "phase": 3,
+      "title": "Phase 3：式の拡張と図形・関数の広がり",
+      "goal": "数IIの主要な関数・座標幾何に加え、関連の深い数Cのベクトルまでを一気に接続する"
+    },
+    {
+      "phase": 4,
+      "title": "Phase 4：変化のルールと統計的推測",
+      "goal": "数列・微積分の入口・統計的な推測を通じて、変化とデータ予測の仕組みを学ぶ"
+    },
+    {
+      "phase": 5,
+      "title": "Phase 5：極限・高度な微積分と表現の拡張",
+      "goal": "数Cの曲線・複素数平面・表現技法と、数IIIの極限・微積分へ進む"
+    }
+  ],
+  "units": [
+    {
+      "id": "1-1",
+      "phase": 1,
+      "subject": "数I",
+      "title": "数と式",
+      "status": "ready",
+      "dataFile": "data/1-1.json",
+      "isOptional": false,
+      "prerequisites": [],
+      "topics": [
+        "展開と因数分解（たすき掛け・3次式の基本含む）",
+        "実数・根号・絶対値・分母の有理化",
+        "集合と命題",
+        "一次不等式（連立・絶対値の基本）"
+      ]
+    },
+    {
+      "id": "1-2",
+      "phase": 1,
+      "subject": "数I",
+      "title": "二次関数",
+      "status": "ready",
+      "dataFile": "data/1-2.json",
+      "isOptional": false,
+      "prerequisites": ["1-1"],
+      "topics": [
+        "二次関数とグラフ・平方完成",
+        "二次関数の最大・最小",
+        "二次方程式・二次不等式"
+      ]
+    },
+    {
+      "id": "1-3",
+      "phase": 1,
+      "subject": "数I",
+      "title": "図形と計量",
+      "status": "ready",
+      "dataFile": "data/1-3.json",
+      "isOptional": false,
+      "prerequisites": ["1-1"],
+      "topics": [
+        "三角比（sin・cos・tan）の定義と相互関係",
+        "正弦定理・余弦定理",
+        "図形の計量（面積・空間図形）"
+      ]
+    },
+    {
+      "id": "1-4",
+      "phase": 1,
+      "subject": "数A",
+      "title": "図形の性質",
+      "status": "ready",
+      "dataFile": "data/1-4.json",
+      "isOptional": false,
+      "prerequisites": [],
+      "topics": [
+        "平面図形（三角形の性質・円の性質）",
+        "空間図形（直線と平面の位置関係・多面体）"
+      ]
+    },
+    {
+      "id": "2-1",
+      "phase": 2,
+      "subject": "数A",
+      "title": "場合の数と確率",
+      "status": "ready",
+      "dataFile": "data/2-1.json",
+      "isOptional": false,
+      "prerequisites": ["1-1"],
+      "topics": [
+        "順列・組合せ",
+        "確率の基本・独立試行・条件付き確率",
+        "期待値"
+      ]
+    },
+    {
+      "id": "2-2",
+      "phase": 2,
+      "subject": "数I",
+      "title": "データの分析",
+      "status": "ready",
+      "dataFile": "data/2-2.json",
+      "isOptional": false,
+      "prerequisites": ["1-1"],
+      "topics": [
+        "四分位数・箱ひげ図・分散・標準偏差・外れ値",
+        "データの相関と相関係数",
+        "仮説検定の考え方"
+      ]
+    },
+    {
+      "id": "2-3",
+      "phase": 2,
+      "subject": "数A",
+      "title": "数学と人間の活動",
+      "status": "ready",
+      "dataFile": "data/2-3.json",
+      "isOptional": true,
+      "prerequisites": ["1-1"],
+      "topics": [
+        "約数と倍数・ユークリッドの互除法",
+        "n進法（記数法）",
+        "平面・空間における点の位置の表現"
+      ]
+    },
+    {
+      "id": "3-1",
+      "phase": 3,
+      "subject": "数II",
+      "title": "いろいろな式",
+      "status": "ready",
+      "dataFile": "data/3-1.json",
+      "isOptional": false,
+      "prerequisites": ["1-1", "1-2"],
+      "topics": [
+        "3次式の展開・因数分解と二項定理",
+        "整式の除法・分数式・等式と不等式の証明",
+        "複素数・因数定理・高次方程式"
+      ]
+    },
+    {
+      "id": "3-2",
+      "phase": 3,
+      "subject": "数II",
+      "title": "図形と方程式",
+      "status": "ready",
+      "dataFile": "data/3-2.json",
+      "isOptional": false,
+      "prerequisites": ["1-2", "1-3", "3-1"],
+      "topics": [
+        "点と直線の方程式",
+        "円の方程式と直線との位置関係",
+        "軌跡と領域"
+      ]
+    },
+    {
+      "id": "3-3",
+      "phase": 3,
+      "subject": "数II",
+      "title": "三角関数",
+      "status": "ready",
+      "dataFile": "data/3-3.json",
+      "isOptional": false,
+      "prerequisites": ["1-3", "3-1"],
+      "topics": [
+        "一般角と弧度法",
+        "三角関数のグラフと性質",
+        "加法定理・2倍角・三角関数の合成"
+      ]
+    },
+    {
+      "id": "3-4",
+      "phase": 3,
+      "subject": "数II",
+      "title": "指数関数・対数関数",
+      "status": "ready",
+      "dataFile": "data/3-4.json",
+      "isOptional": false,
+      "prerequisites": ["1-2", "3-1"],
+      "topics": [
+        "指数の拡張と指数関数",
+        "対数の定義・性質と対数関数",
+        "常用対数"
+      ]
+    },
+    {
+      "id": "3-5",
+      "phase": 3,
+      "subject": "数C",
+      "title": "ベクトル",
+      "status": "ready",
+      "dataFile": "data/3-5.json",
+      "isOptional": false,
+      "prerequisites": ["1-3", "1-4", "3-2"],
+      "topics": [
+        "平面上のベクトルと成分・内積",
+        "位置ベクトルと図形への応用",
+        "空間座標と空間ベクトル"
+      ]
+    },
+    {
+      "id": "4-1",
+      "phase": 4,
+      "subject": "数B",
+      "title": "数列",
+      "status": "ready",
+      "dataFile": "data/4-1.json",
+      "isOptional": false,
+      "prerequisites": ["1-1", "1-2", "3-1"],
+      "topics": [
+        "等差数列・等比数列と和の記号（シグマ）",
+        "いろいろな数列と漸化式",
+        "数学的帰納法"
+      ]
+    },
+    {
+      "id": "4-2",
+      "phase": 4,
+      "subject": "数II",
+      "title": "微分・積分の考え",
+      "status": "ready",
+      "dataFile": "data/4-2.json",
+      "isOptional": false,
+      "prerequisites": ["1-2", "3-1"],
+      "topics": [
+        "微分係数・導関数と接線",
+        "関数の増減・極値・最大と最小",
+        "不定積分・定積分と面積"
+      ]
+    },
+    {
+      "id": "4-3",
+      "phase": 4,
+      "subject": "数B",
+      "title": "統計的な推測",
+      "status": "ready",
+      "dataFile": "data/4-3.json",
+      "isOptional": false,
+      "prerequisites": ["2-1", "2-2", "4-1"],
+      "topics": [
+        "確率変数と確率分布（二項分布など）",
+        "正規分布",
+        "標本平均の分布・区間推定・仮説検定"
+      ]
+    },
+    {
+      "id": "4-4",
+      "phase": 4,
+      "subject": "数B",
+      "title": "数学と社会生活",
+      "status": "ready",
+      "dataFile": "data/4-4.json",
+      "isOptional": true,
+      "prerequisites": ["2-2", "4-1"],
+      "topics": [
+        "日常や社会の事象のモデル化",
+        "データを活用した課題解決"
+      ]
+    },
+    {
+      "id": "5-1",
+      "phase": 5,
+      "subject": "数C",
+      "title": "平面上の曲線と複素数平面",
+      "status": "ready",
+      "dataFile": "data/5-1.json",
+      "isOptional": false,
+      "prerequisites": ["3-1", "3-2", "3-3", "3-5"],
+      "topics": [
+        "2次曲線（放物線・楕円・双曲線）",
+        "媒介変数表示と極座標・極方程式",
+        "複素数平面・極形式・ド・モアブルの定理"
+      ]
+    },
+    {
+      "id": "5-2",
+      "phase": 5,
+      "subject": "数C",
+      "title": "数学的な表現の工夫",
+      "status": "ready",
+      "dataFile": "data/5-2.json",
+      "isOptional": true,
+      "prerequisites": ["2-1", "3-2", "4-1"],
+      "topics": [
+        "図・表・統計グラフによる表現",
+        "離散グラフ（ネットワークなど）",
+        "行列による表現の初歩"
+      ]
+    },
+    {
+      "id": "5-3",
+      "phase": 5,
+      "subject": "数III",
+      "title": "極限",
+      "status": "ready",
+      "dataFile": "data/5-3.json",
+      "isOptional": false,
+      "prerequisites": ["3-3", "3-4", "4-1"],
+      "topics": [
+        "数列の極限と無限級数",
+        "関数の極限と連続性"
+      ]
+    },
+    {
+      "id": "5-4",
+      "phase": 5,
+      "subject": "数III",
+      "title": "微分法",
+      "status": "ready",
+      "dataFile": "data/5-4.json",
+      "isOptional": false,
+      "prerequisites": ["3-3", "3-4", "4-2", "5-3"],
+      "topics": [
+        "合成関数・逆関数・各種関数の導関数",
+        "接線・増減・凹凸とグラフの描画",
+        "速度・加速度・近似式への応用"
+      ]
+    },
+    {
+      "id": "5-5",
+      "phase": 5,
+      "subject": "数III",
+      "title": "積分法",
+      "status": "ready",
+      "dataFile": "data/5-5.json",
+      "isOptional": false,
+      "prerequisites": ["4-2", "5-3", "5-4"],
+      "topics": [
+        "置換積分法・部分積分法",
+        "面積・体積・曲線の長さへの応用"
+      ]
+    }
+  ]
+}

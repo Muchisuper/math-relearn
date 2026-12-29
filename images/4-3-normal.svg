@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 340" role="img" aria-labelledby="title-norm desc-norm">
+  <title id="title-norm">標準正規分布の釣鐘型曲線と95%の範囲</title>
+  <desc id="desc-norm">平均 0・標準偏差 1 の標準正規分布の曲線において、-1.96 から +1.96 の範囲に全体の約 95% が含まれることを示す図解</desc>
+
+  <!-- 背景 -->
+  <rect x="0" y="0" width="600" height="340" rx="12" fill="#f8fafc" />
+  <rect x="14" y="14" width="572" height="312" rx="10" fill="#ffffff" stroke="#dbe2ea" stroke-width="2" />
+
+  <text x="300" y="44" text-anchor="middle" font-family="sans-serif" font-size="21" font-weight="700" fill="#1e293b">標準正規分布 N(0, 1) と 95% の範囲</text>
+
+  <!-- 95% 区間の塗りつぶし（z=-1.96 -> x=166, z=+1.96 -> x=434, 軸 y=236） -->
+  <path d="M 166 236 L 166 210 C 216 196, 250 86, 300 86 C 350 86, 384 196, 434 210 L 434 236 Z" fill="#dbeafe" />
+
+  <!-- 両端 2.5% ずつの塗りつぶし -->
+  <path d="M 60 236 L 60 235 C 110 234, 140 222, 166 210 L 166 236 Z" fill="#ffedd5" />
+  <path d="M 434 236 L 434 210 C 460 222, 490 234, 540 235 L 540 236 Z" fill="#ffedd5" />
+
+  <!-- 横軸 -->
+  <line x1="48" y1="236" x2="554" y2="236" stroke="#64748b" stroke-width="2.5" />
+  <polygon points="554,236 542,230 542,242" fill="#64748b" />
+  <text x="564" y="242" font-family="sans-serif" font-size="20" font-weight="700" fill="#475569">Z</text>
+
+  <!-- 中央軸（平均 0） -->
+  <line x1="300" y1="82" x2="300" y2="236" stroke="#64748b" stroke-width="2" stroke-dasharray="5 5" />
+
+  <!-- 境界線（-1.96, +1.96） -->
+  <line x1="166" y1="210" x2="166" y2="236" stroke="#f97316" stroke-width="3" />
+  <line x1="434" y1="210" x2="434" y2="236" stroke="#f97316" stroke-width="3" />
+
+  <!-- 正規分布曲線本体 -->
+  <path d="M 60 235 C 110 234, 140 222, 166 210 C 216 196, 250 86, 300 86 C 350 86, 384 196, 434 210 C 460 222, 490 234, 540 235"
+        fill="none" stroke="#2563eb" stroke-width="4.5" stroke-linecap="round" />
+
+  <!-- ラベル -->
+  <text x="300" y="176" text-anchor="middle" font-family="sans-serif" font-size="24" font-weight="700" fill="#1e3a8a">約 95%</text>
+  <text x="108" y="196" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="700" fill="#c2410c">2.5%</text>
+  <text x="492" y="196" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="700" fill="#c2410c">2.5%</text>
+
+  <!-- Z目盛り -->
+  <text x="166" y="264" text-anchor="middle" font-family="sans-serif" font-size="19" font-weight="700" fill="#ea580c">-1.96</text>
+  <text x="300" y="264" text-anchor="middle" font-family="sans-serif" font-size="19" font-weight="700" fill="#1e293b">0（平均）</text>
+  <text x="434" y="264" text-anchor="middle" font-family="sans-serif" font-size="19" font-weight="700" fill="#ea580c">+1.96</text>
+
+  <!-- 下部まとめ -->
+  <rect x="64" y="278" width="472" height="36" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+  <text x="300" y="302" text-anchor="middle" font-family="sans-serif" font-size="17" font-weight="700" fill="#1e293b">どんな正規分布も Z = (X - m) / σ でこの形に揃えられる</text>
+</svg>

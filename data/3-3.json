@@ -1,0 +1,183 @@
+{
+  "id": "3-3",
+  "subject": "数II",
+  "title": "三角関数",
+  "sections": {
+    "role": {
+      "heading": "① この単元の役割",
+      "paragraphs": [
+        "「三角関数」は、数Iで $0^\\circ$〜$180^\\circ$ までだった三角比を『何周でも回れる一般角』へ広げ、音・光・電気・季節のくり返しといった『波の現象』を数式で表す単元です。",
+        "角度の単位を弧度法（ラジアン）に切り替え、加法定理や合成といった変形テクニックを身につけることで、数IIIの微分積分や物理の波動・単振動へつながります。"
+      ]
+    },
+    "prerequisites": {
+      "heading": "② 前提となる単元・知識",
+      "note": "単元「1-3. 図形と計量」で学んだ半円上の座標 $(\\cos\\theta, \\sin\\theta)$ と相互関係を、円1周（さらに何周も）へそのまま拡張します。",
+      "items": [
+        "単元 1-3（三角比の定義と相互関係）：$30^\\circ, 45^\\circ, 60^\\circ$ の値と $\\sin^2\\theta + \\cos^2\\theta = 1$",
+        "単元 3-1（いろいろな式）：ルートを含む分数計算や式の展開・整理"
+      ]
+    },
+    "formulas": {
+      "heading": "③ 主要な公式と「操作の抽象化」",
+      "items": [
+        {
+          "title": "1. 一般角と弧度法（ラジアン）",
+          "abstraction": "度数法（$180^\\circ$ など）は人間が便宜上決めた目盛りですが、弧度法は『半径 $1$ の円の弧の長さそのもの』で角度を表す自然な単位です。半周 $180^\\circ = \\pi$ を基準に比例で換算する操作です。",
+          "formulas": [
+            "$$180^\\circ = \\pi \\text{（ラジアン）} \\quad \\implies \\quad 30^\\circ = \\frac{\\pi}{6} \\text{、} \\quad 45^\\circ = \\frac{\\pi}{4} \\text{、} \\quad 60^\\circ = \\frac{\\pi}{3} \\text{、} \\quad 90^\\circ = \\frac{\\pi}{2}$$"
+          ],
+          "notes": "半径 $r$、中心角 $\\theta$（ラジアン）の扇形では、弧の長さ $l = r\\theta$、面積 $S = \\frac{1}{2}r^2\\theta$ と非常にシンプルに表せます。"
+        },
+        {
+          "title": "2. 三角関数のグラフと周期性",
+          "abstraction": "単位円（半径 $1$ の円）の周りを点が一定の速さで回り続けるとき、高さ（$y$ 座標）の動きが $y = \\sin\\theta$、横位置（$x$ 座標）の動きが $y = \\cos\\theta$ の波になります。角が $k$ 倍速く回ると、波1つ分の幅（周期）は $\\frac{1}{k}$ に縮みます。",
+          "formulas": [
+            "$$y = \\sin k\\theta \\text{、} y = \\cos k\\theta \\text{ の周期：} \\quad \\frac{2\\pi}{|k|} \\quad \\text{（} y = \\tan k\\theta \\text{ の周期は } \\frac{\\pi}{|k|} \\text{）}$$"
+          ],
+          "image": {
+            "src": "images/3-3-wave.svg",
+            "alt": "周期2π、最大値1、最小値-1の範囲でくり返すy=sinθとy=cosθの波のグラフ",
+            "caption": "sinθ は原点 (0, 0) から上がり始め、cosθ は (0, 1) から下がり始める同じ形の波です。"
+          },
+          "notes": "グラフの平行移動（例：$y = \\sin(\\theta - \\frac{\\pi}{3})$）は、二次関数の頂点移動と同じく $\\theta$ 軸方向に $+\\frac{\\pi}{3}$ だけずらします。"
+        },
+        {
+          "title": "3. 加法定理・2倍角の公式・三角関数の合成",
+          "abstraction": "『2つの角の和・差の三角関数』をバラす操作が加法定理、同じ角を足して作るのが2倍角の公式です。逆に、バラバラの $a\\sin\\theta + b\\cos\\theta$ を1つの波 $r\\sin(\\theta + \\alpha)$ にまとめ直す操作が『三角関数の合成』で、波の最大値・最小値を一目で求めるために使います。",
+          "formulas": [
+            "$$\\sin(\\alpha + \\beta) = \\sin\\alpha\\cos\\beta + \\cos\\alpha\\sin\\beta$$",
+            "$$\\cos(\\alpha + \\beta) = \\cos\\alpha\\cos\\beta - \\sin\\alpha\\sin\\beta$$",
+            "$$\\sin 2\\alpha = 2\\sin\\alpha\\cos\\alpha \\text{、} \\quad \\cos 2\\alpha = \\cos^2\\alpha - \\sin^2\\alpha = 1 - 2\\sin^2\\alpha$$",
+            "$$a\\sin\\theta + b\\cos\\theta = \\sqrt{a^2 + b^2}\\sin(\\theta + \\alpha) \\quad \\text{（} \\cos\\alpha = \\frac{a}{r} \\text{、} \\sin\\alpha = \\frac{b}{r} \\text{）}$$"
+          ],
+          "notes": "合成では、座標平面に点 $(a, b)$（$\\sin$ の係数が $x$、$\\cos$ の係数が $y$）を打つと、原点からの距離が $r$、$x$ 軸からの角が $\\alpha$ になります。"
+        }
+      ]
+    },
+    "pitfalls": {
+      "heading": "④ つまずきやすいポイント・よくある誤解",
+      "items": [
+        {
+          "title": "$\\cos(\\alpha + \\beta)$ の符号をプラスにしてしまうミス",
+          "detail": "$\\sin$ の加法定理は元の符号と同じですが、$\\cos(\\alpha + \\beta) = \\cos\\alpha\\cos\\beta - \\sin\\alpha\\sin\\beta$ のように $\\cos$ は符号が逆になる点に注意しましょう。"
+        },
+        {
+          "title": "$y = \\sin 2\\theta$ の周期を $4\\pi$（2倍）と勘違いするミス",
+          "detail": "$\\theta$ が $0$ から $\\pi$ まで動くだけで $2\\theta$ はすでに $2\\pi$（1周）に到達します。したがって周期は2倍ではなく半分の $\\frac{2\\pi}{2} = \\pi$ です。"
+        },
+        {
+          "title": "三角関数の合成で点 $(a, b)$ の $x$ と $y$ を逆にするミス",
+          "detail": "$a\\sin\\theta + b\\cos\\theta$ を $\\sin$ で合成するときは、$\\sin\\theta$ の係数 $a$ を横軸（$x$）、$\\cos\\theta$ の係数 $b$ を縦軸（$y$）にとります。"
+        },
+        {
+          "title": "$\\sin(\\alpha + \\beta) = \\sin\\alpha + \\sin\\beta$ と分配してしまう誤解",
+          "detail": "例えば $\\sin(30^\\circ + 60^\\circ) = \\sin 90^\\circ = 1$ ですが、$\\sin 30^\\circ + \\sin 60^\\circ = \\frac{1 + \\sqrt{3}}{2} \\neq 1$ です。カッコを外すときは必ず加法定理を使います。"
+        }
+      ]
+    },
+    "examples": {
+      "heading": "⑤ 仕組みがわかる最小の例題",
+      "items": [
+        {
+          "id": "ex-1",
+          "title": "例題1：弧度法と度数法の変換",
+          "problem": "(1) $120^\\circ$ を弧度法で表せ。　(2) $\\frac{3}{4}\\pi$ を度数法で表せ。",
+          "steps": [
+            "$180^\\circ = \\pi$ を基準にして換算します。",
+            "(1) 度数法から弧度法へは $\\frac{\\pi}{180}$ を掛けます：$$120 \\times \\frac{\\pi}{180} = \\frac{2}{3}\\pi$$",
+            "(2) 弧度法から度数法へは $\\pi$ を $180^\\circ$ に置き換えます：$$\\frac{3}{4} \\times 180^\\circ = 135^\\circ$$"
+          ],
+          "answer": "(1) $\\frac{2}{3}\\pi$　(2) $135^\\circ$"
+        },
+        {
+          "id": "ex-2",
+          "title": "例題2：三角関数のグラフの周期と最大・最小",
+          "problem": "関数 $y = \\sin 2\\theta$ の周期と、最大値・最小値を求めよ。",
+          "steps": [
+            "$y = \\sin k\\theta$ の周期は $\\frac{2\\pi}{|k|}$ なので、$k = 2$ を代入します：$$\\text{周期} = \\frac{2\\pi}{2} = \\pi$$",
+            "$\\sin$ の値は角度が何であっても常に $-1$ 以上 $1$ 以下の範囲を動くため、最大値は $1$、最小値は $-1$ です。"
+          ],
+          "answer": "周期 $\\pi$、最大値 $1$、最小値 $-1$"
+        },
+        {
+          "id": "ex-3",
+          "title": "例題3：加法定理で $\\sin 75^\\circ$ を求める",
+          "problem": "加法定理を使って $\\sin 75^\\circ$ の値を求めよ。",
+          "steps": [
+            "知っている有名角の和 $75^\\circ = 45^\\circ + 30^\\circ$ に分解します。",
+            "加法定理 $\\sin(\\alpha + \\beta) = \\sin\\alpha\\cos\\beta + \\cos\\alpha\\sin\\beta$ に代入します：$$\\sin 75^\\circ = \\sin 45^\\circ\\cos 30^\\circ + \\cos 45^\\circ\\sin 30^\\circ$$",
+            "各値を代入して計算します：$$\\frac{\\sqrt{2}}{2} \\times \\frac{\\sqrt{3}}{2} + \\frac{\\sqrt{2}}{2} \\times \\frac{1}{2} = \\frac{\\sqrt{6} + \\sqrt{2}}{4}$$"
+          ],
+          "answer": "$\\frac{\\sqrt{6} + \\sqrt{2}}{4}$"
+        },
+        {
+          "id": "ex-4",
+          "title": "例題4：三角関数の合成",
+          "problem": "$\\sin\\theta + \\sqrt{3}\\cos\\theta$ を $r\\sin(\\theta + \\alpha)$（$r > 0$、$0 \\le \\alpha < 2\\pi$）の形に合成せよ。",
+          "steps": [
+            "$\\sin\\theta$ の係数は $a = 1$、$\\cos\\theta$ の係数は $b = \\sqrt{3}$ です。",
+            "振幅 $r$ を求めます：$$r = \\sqrt{1^2 + (\\sqrt{3})^2} = \\sqrt{1 + 3} = 2$$",
+            "点 $(1, \\sqrt{3})$ は第1象限にあり、$\\cos\\alpha = \\frac{1}{2}$、$\\sin\\alpha = \\frac{\\sqrt{3}}{2}$ なので $\\alpha = \\frac{\\pi}{3}$ です。",
+            "したがって $2\\sin\\left(\\theta + \\frac{\\pi}{3}\\right)$ と合成できます。"
+          ],
+          "answer": "$2\\sin\\left(\\theta + \\frac{\\pi}{3}\\right)$"
+        }
+      ]
+    }
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "topic": "弧度法",
+      "question": "$150^\\circ$ を弧度法（ラジアン）で表したものとして正しいのはどれか？",
+      "choices": [
+        "$\\frac{2}{3}\\pi$",
+        "$\\frac{3}{4}\\pi$",
+        "$\\frac{4}{5}\\pi$",
+        "$\\frac{5}{6}\\pi$"
+      ],
+      "answerIndex": 3,
+      "explanation": "$150 \\times \\frac{\\pi}{180} = \\frac{5}{6}\\pi$ です（$30^\\circ = \\frac{\\pi}{6}$ が5個分と考えると暗算できます）。"
+    },
+    {
+      "id": "q2",
+      "topic": "三角関数の周期",
+      "question": "関数 $y = \\cos 3\\theta$ の周期として正しいのはどれか？",
+      "choices": [
+        "$6\\pi$",
+        "$\\frac{2}{3}\\pi$",
+        "$\\frac{\\pi}{3}$",
+        "$2\\pi$"
+      ],
+      "answerIndex": 1,
+      "explanation": "$y = \\cos k\\theta$ の周期は $\\frac{2\\pi}{|k|}$ なので、$k = 3$ より $\\frac{2}{3}\\pi$ が正解です。"
+    },
+    {
+      "id": "q3",
+      "topic": "2倍角の公式",
+      "question": "$\\sin\\alpha = \\frac{3}{5}$、$\\cos\\alpha = \\frac{4}{5}$ のとき、$\\sin 2\\alpha$ の値として正しいのはどれか？",
+      "choices": [
+        "$\\frac{6}{5}$",
+        "$\\frac{12}{25}$",
+        "$\\frac{24}{25}$",
+        "$\\frac{7}{25}$"
+      ],
+      "answerIndex": 2,
+      "explanation": "2倍角の公式 $\\sin 2\\alpha = 2\\sin\\alpha\\cos\\alpha$ に代入すると、$2 \\times \\frac{3}{5} \\times \\frac{4}{5} = \\frac{24}{25}$ となります。"
+    },
+    {
+      "id": "q4",
+      "topic": "三角関数の合成",
+      "question": "$\\sin\\theta + \\cos\\theta$ を $r\\sin(\\theta + \\alpha)$（$r > 0$、$0 \\le \\alpha < 2\\pi$）の形に合成したものとして正しいのはどれか？",
+      "choices": [
+        "$\\sqrt{2}\\sin\\left(\\theta + \\frac{\\pi}{4}\\right)$",
+        "$2\\sin\\left(\\theta + \\frac{\\pi}{4}\\right)$",
+        "$\\sqrt{2}\\sin\\left(\\theta + \\frac{\\pi}{3}\\right)$",
+        "$\\sqrt{2}\\sin\\left(\\theta + \\frac{\\pi}{6}\\right)$"
+      ],
+      "answerIndex": 0,
+      "explanation": "係数は $a = 1, b = 1$ なので $r = \\sqrt{1^2 + 1^2} = \\sqrt{2}$、点 $(1, 1)$ の角は $\\frac{\\pi}{4}$ です。よって $\\sqrt{2}\\sin\\left(\\theta + \\frac{\\pi}{4}\\right)$ が正解です。"
+    }
+  ]
+}
